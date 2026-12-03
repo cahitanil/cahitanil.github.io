@@ -7,6 +7,101 @@
   <title>MATH 490 Undergraduate Project Seminars · Boğaziçi University</title>
   <link rel="canonical" href="https://cahitanil.github.io/seminars/">
   <link rel="stylesheet" href="seminars.css">
+  <style>
+    .preface {
+      max-width: 68ch;
+    }
+    .preface p {
+      margin: 0 0 0.8em;
+      font: 1.075rem/1.65 var(--serif, Georgia, serif);
+    }
+    .preface-signature {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem 1.5rem;
+      margin-top: 1.25rem;
+      color: var(--muted, #535d6b);
+      font: italic 1rem/1.5 var(--serif, Georgia, serif);
+    }
+    .math-resource-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .math-resource-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+      height: 100%;
+      padding: 18px;
+      border: 1px solid var(--line, #dedbd2);
+      border-radius: 6px;
+      background: var(--paper, #fffefa);
+      text-decoration: none;
+    }
+    .math-resource-card:hover,
+    .math-resource-card:focus-visible {
+      border-color: var(--gold, #c89519);
+      background: var(--tint, #f5f1e6);
+    }
+    .math-resource-icon {
+      display: block;
+      flex: 0 0 auto;
+      width: 64px;
+      height: 64px;
+      border: 1px solid var(--line, #dedbd2);
+      border-radius: 8px;
+      background: #fff;
+      object-fit: contain;
+    }
+    .math-resource-copy {
+      display: block;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .math-resource-name {
+      display: block;
+      color: var(--ink, #202a3a);
+      font-size: 0.94rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .math-resource-domain {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted, #535d6b);
+      font-size: 0.76rem;
+      line-height: 1.4;
+    }
+    .math-resource-arrow {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      color: var(--link, #77550e);
+      font-size: 1rem;
+    }
+    @media (max-width: 850px) {
+      .math-resource-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 430px) {
+      .math-resource-grid { grid-template-columns: 1fr; }
+      .math-resource-card {
+        display: grid;
+        grid-template-columns: 56px minmax(0, 1fr) 16px;
+        align-items: center;
+        gap: 12px;
+        padding: 14px;
+      }
+      .math-resource-icon { width: 56px; height: 56px; }
+      .math-resource-arrow { position: static; }
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -29,6 +124,16 @@
       </figure>
     </header>
 
+    <section class="content-section preface" aria-labelledby="preface-heading">
+      <h2 id="preface-heading">Preface</h2>
+      <p>This volume brings together the final research reports completed within the scope of the MATH 490 Senior Project course at Boğaziçi University Department of Mathematics during the Spring 2026 semester.</p>
+      <p>We extend our sincere gratitude to the department faculty and our project advisors for their invaluable guidance, encouragement, and inspiring mentorship throughout this work.</p>
+      <footer class="preface-signature">
+        <time datetime="2026-06">June 2026</time>
+        <span>The Authors</span>
+      </footer>
+    </section>
+
     <section class="content-section" aria-labelledby="editions-heading">
       <h2 id="editions-heading">Seminar editions</h2>
       <ul class="editions">
@@ -37,8 +142,7 @@
             <div>
               <h3>Spring 2026</h3>
               <p><time datetime="2026-06-13">13 June 2026</time> · TB130</p>
-              <p>Organized Yusuf Erenay Güner</a></p>
-              <p>and Erdem Efe Delen</p>
+              <p>Organized by <a href="https://www.linkedin.com/in/yusuf-erenay-g%C3%BCner-48a25a1a4/">Yusuf Erenay Güner</a> and <a href="https://www.linkedin.com/in/erdem-efe-delen-340352206/">Erdem Efe Delen</a></p>
             </div>
             <a class="edition-action" href="spring-2026/">Program and reports <span aria-hidden="true">→</span></a>
           </div>
@@ -46,6 +150,22 @@
         <li class="edition-row">
           <h3>Fall 2026</h3>
           <span class="edition-status">Planned</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="content-section" aria-labelledby="math-resources-heading">
+      <h2 id="math-resources-heading">Useful links</h2>
+      <ul class="math-resource-grid">
+        <li>
+          <a class="math-resource-card" href="https://seymakaradereli.github.io/">
+            <img class="math-resource-icon" src="data:image/webp;base64,UklGRh4ZAABXRUJQVlA4IBIZAAAQWACdASqQAJAAPjEUiEKiISEV6vaAIAMEs4BiLEKJl2Djhv/7Kfpl3GXOsOM74k/jPAXyie9/cX2FcIfXdqEfOfxX+y9bn9f/zvBf5g/6nqEeyv9Z+YnCD259Av3m+vf8L/Der1+F5q+IH/Qf61/zftZ+efAloCfqT/ye0B/qf+z/S/ld7xf2b/Yf+X/TfAZ/Pv7l/0v8N2yv3X9o1EOx4HU5QRI/uVTOaKaYhPfTVr3KeecFMs7WrQYUXe7EyT5gRBxmnMKgKaPu5rrdZ0B+hxdIT71qle+ocrhmbxrrJL/hDny+OlDJmvdXA9qTadfwvZtBPKT8/CBtavhL7ddGgAvCzYtiZ8RkjhtsoVay9jMpwl5nNOKnhUSwRQ7whe+yQbg3BKVOsmQ5/5xZigt7O/VMIZyN6+nl5L/CmQ8H2dwRiXSQMIKEmZD8BP1H12JcJ9n/C6mmrjfoOaq7aY8Y7+4XLx3TiNkIl8lyVcBZQiMw0evnSRf1+BhtM0bzQcgqrkT6+zpRlxJJ5p2r5vVP3oHFbvG8xfkBXswymcAtsddwfJuT8hjRJrQ7xp9bc7riUHrC2AxXOGqEvvgSFiGxZGPPdzQBLViNju2qWuYaEaXBFkNw6ynLjY22WbFF4D9SBp9fOe/HuQMp+18WmRIBDdEepZuo9tK3osITF5pL/HXH9ztTU7EDnFu4q/9FGHphvSRg1AeuZ8zM1/2190HNKZXnD88Xb2f/IhYnZRQaCcSm1Y0S66rvCFutbWhZZeHviQMRe1svJFZvH5k5UO0X2p1FdMqTmyAAnXKh9USoomWSKq29hl2tQ94ldiwH8b3tLxDIfi769dQkmdUZKnMiyffhgkEQJUFf1AwpQAnk/MYd+dfzMpZAzZbm1fxxsxTkiGnle8N/f0vHoll5hlFKqUojjpZ3ehHIYZ6R19HrJ9p/eC+2e0amwAD++b8H1Dswu2ZZzyShSI0Ib6nfxU9f+mKDuWkPPOhdD6kyeXZtO4dYUHeBKkZMShtntAmUAnwDPP//nfP/7ikWyZnrvf/SjX6MMaFpda7C6igAZTlP9w6gKMnPtK9xXLeV+L/fuouvzmQl3h74GRbskXzu0PPy1UuXz2O+6RPTjjISjq9fsCy7jIY/dYca16hfPFBwmFJ9UKu/5uosZB3+AXioPklH7zH1q0wK/K/BQgAc1uNz6PqU7+FfBaqvmEp71cstf59BHNTF9PSRGuymsLGo5JZbbN0PuYXzl+s/4M64/OlIWQIaYZ+54wJeUOf711bXJLFk7A8AiaIKQgSHVf5svGCzMsob2XuA2YwtFvL1gLvjBko5jocgNp+BxBUMpmwVioI3FEcX1UYXs7zyw4BrfJH3q95t9zXKlCXojIUSlrAWwjhcAxHFyLm4dkt3qDc28uZtz8y4mHYZUHvkj4SmzVqHr/xFThbYkje39BxxkB0/sXFCr2yBlWTXWdUi+RBjptTlbZW6aFuxDBJ5X6Z5fxhkCJzM726TlrIIpmyJIy8oPCWAQ9H17WZ8MStcva1Mqj+fVX5da8Q3+q/Ik2DL6lCIuECBm8Ii5431cIAUw1ukGWmgR9RdJOj7j1i3I2xZffnQHgLuCHEhrt3MIYS9AtwOOeUps0Hscpj+Fju6l5CRS7NE5TapU4wqyu0OiQC5de3Fk53YqKHP3meOSCUB8AWffVbY6Uakw6Rx8Gy9XdApxljY3XKL1xlTQJFVrGZTs6wTR8xTXMksQ4GoSupBuSX0hl8CwuoMib8gQPAa5pnCGOweoj1CKs183VGWMt8lQuqfpzfHUhYej3SBUOj3kmRu9RQwAXFq8myi8xVWH2ciGmUI5+erilmJINUNYc4g1TPyG/v8fvjldh/HeTfhN8eipZ7b+8of8t81vsRzYgYeARA2riLmvT5SF5Bt14o/T2UFMN+5dWEPbdfWbCnrXU85vXlKfgBwpjevmNloKUf1qaiGj5ODG6M80Bm8n8OSSnp8gnOqCvw9uS4ZdXzsiDVnKzyeTtmaKZEqP5krNTPvGX8tRtEMblStf7HLEYbSfnp/4zOqOzwdsbsc1BPzpTmFgkiiGTlNKBWq0mP3NI0puwZNzzBdfqPAw7c+CiRX7O+jwOb/7mdO2byTmXSz9/rx40G8K2WkglGwpkOTsdCt5z+f2xeew9EI/73EjhrE6UPLoXztjoEZpcr1Q69760YYikOJDnZ4GwF55yhTKsjous5IlJbFb7JqfpqfQybyffwb2wTKVa13n2yx1HfeHLTrqAEKK2wwYL4zPfzKpZuVFwhOXB6G6szkL8XXpMOz9lEVYZmcek+Hur8K0bGnTnErSMKn7tA7K6lvlnVTBkuVq6PWI/uyuSBby6Ows5bMvF8MHKq5EUGLmf3Zc6+M4EUmpY+aP5Z8f3qK9uMGG0oUm/71HFW1PBvvE6gatvXerM6XCOpYyibteAg6x7nFI3Bv99HqUTFmNsWhWGupxg1FIOsyq/6Mdf+Z860oysyRNegp1IKlF4rxgxAwtqVFkCcO0qpkzz9mD8ZJYBe4oAcqkLEoyNYIKUorgSe1VsNDOkA6q9Ad8ccic0/1X+H1dNAbG3C7DSRVTMBjNQwts+ajsN4+IdD/hEYBVB6dCzVlpHlzNnn7XNZn6GWTNsDu9tJyKGfkCUJfsHaUuhsZ4A212Z4XKbN5OSJnxZGyl5HH+pbHqY/4nbm44r+E3Gwhz+vbuQaBeIbq5yJ2hK4HD6OXbHtv9iwmwND+JyPrsnJ368R8+8LPPfNgpoDfSxe8QqQMm2052MquT+xYkm5kLehUpbLHwMVmRjrqsvMwFThVACdIMJwtdf9Rbqt3adPsoVQjvKl4CW90ND1VvOX3B85nUa5yVSy49x9HgHcqtHsA8LLQqPpsghZYfxHDutiRFAwfDcek4f/5HFn5cSBcjoQTod0sLIPpSohBI4UU63r7DgW+zlMrag+nPfYlihZwJr9pBAbYakIY57JnNZmkDD8dOhw4oYBtq5Kbf7EG3lEiw9+q7AYNacjLVQ/hGFKB2tHKRikr+ZuGBlPIWa8sVB6416pBuAisDDiPDGAxhjDPKvRtPPykTvrkbJJO9GtB8ZrD9Y9quzBeO+/C+TwOpNtImFrZaO4NCcWscj4zJNJYP1NN0KZ+OUznqeCGVCcMzJ3daJJCDU8muQkzYtL4W8TD1ZiRsSSw901VRmzFkJWDKvqmgeD/P6kj+TPKupQ3Yx0SBgm+3cZv2BiT3TG9Hq674Xt2v2pPzvuakOxRc4dmlZoykxXr7GeLfnjL8j/O0csLC9rE6c5C71pTJuzXXdPkCkxq5sNsKGu0CXeWRxhDciDpsPvFvqhkTcGGXH50PxL+vpb/BQxBwS/4c1zbvLbBqdBhPWdFz0br++pp99YEFMvEKWZTa4e5pEpxMUmVD5Blm1zYn8PaBZsIKxFotciM9JBR8XMBp8rNhSxTfNBphbijbzb0HTn+Kqtk3NaN74ZB7CSWhB7nSYHhSY5IfZOE2tPYqMT+i1a+CRG3g9RmYWpw1gHrOL8aHdx8fCgYfwGB91uQ9CHbfgFu9Ooa21I+ZazkE9VZKGYq39wi1t1RS6mFJB+KXmdRnWomNlNcr7uI9njLVvquzHU5fWxpbRLI+FCrDjR68t8eWeuS8uPMhhCfI8lJ9MsPekC6eScyGx3Lo8l/Vb3M0GXAtlsybfN64fDCf1KssReK0zaqoGvWeGgl8cs6FQBuDgcUA3qM1MLCkbKrUW8bhplWGHbZCP5pPB5/ZJIDbaad6rilD8IdSnS2qsJTbg0Re2zNeDTTy/ZIC88T7wHQ6Zc0l6zuEywq8DlIqw8HjAS4W7/DHww0s7tUw6FNhGzmiZRGtNfFUzBJxqjus+ED8Vz7MUNE3U0AK9Gh4GuYp9S/8D8XaVnCJWEUJJVrLa3Zgf+IW8bF6nfABFyI6jTbVL+2cxjhluJGR3LMdS0wMms01GWvK8VKsvJZHRodUYbSGidkXTWlhRUfOXNnh3mynrxZbB4WaSzcn0x8yxZhXdHJtxNJDEwzwtt5w3OML2Xz9so8WedbgHNjp1BNu12eijPG7ZFJIakAGrJYVo4n4FElQCl83D5KXySsRHUl1bhOFyEWtuLU+2u05cLLKpfP/0Inc2ZOtB9ecu0rj/j2vFVQUy/5sGiEpNJGcv0EcaS14Pj4iephvRNCxE4M/RFQBwFMGilg3/wy8gnvUFWYFX/iBVWiUbkVC19Yvi93IBxs0wnRSrW74RmroDqIrra2786SvHqog3mQBve9g3ouoalfI7x4fVv9RhL+Z1LY249/fljzVOkn3hpdBpnURbbXMEQ59eD3xWEdAJ5+WGcNudItluT4PuBk86RFK+npxdpWoYaGWDdIJ8ohhhf/4+IOWphB7E+MV8hnZzVdNW6yuTkaE2/oPE71yNYYeUYNRXcw+AuLhP4jVGOiOctsKhpGS0mb9q+WuTl55QuCwUZwYuFOTdlBz22sVSXflWZCoznEUBTK9PcBB4+R4fHZ1BLQKU65FpqnxSX/9KIJNqmSUncxkL99svGf79CCFIU4DGrB4MOPdZ6nSqs8rMGJeFN5g6R2fipgqbCRaaUV9fmHmQxCNFd4jKpV2e6EsRZ+dJpPyoqNDzlAJFATlXx0dnbbQ2u1SR1JebRy0eOXtGTX4vfSjbiVlZQYKmTxPsqPJf0FBUOzk2hV1HjpaLZH2l2prsjxlYhCjzRRXs69jGPd2CvfkEPIQ5M4bX/YEMP13RM5NupEF4Jn2W5AOML1ZJYB8xOn0+YMeyEukVd2tMxENPo+xmW2fHlQQ9NECJxe52lH2GLhc4CQDkWeRgObxxwpw5UvHns0dCCAlljFtksoMQcTVKOhyI5eak6QbcN0gv08c6L4ZtDVK3JEZj/EboppVuJuxvdvuU1XW/U2dqZQwP8Y27mYcQoT0K4RxeE6377UFgEt5GKYqv5Uz5aIs0ZyGuogJuUZf199ao+uZ71K4AUnwXN0mMC+lXGeRZ4ab82INLjLhRiYyx48wxGZaIYSs6UBGaQzGrH2/dht/5FF0Yb807zKCvnkNNdodr00YAOe9TWByLEfwTp5oZh9/iwTtVJi7PWNdU5K/In+MGWOKoO1+KfrhOcnOR7N9Ca/L/KGsjfiKuN3vItvZ11cN6QnMTvnufEu8lshxnJn+e2W2YMvUJTTsehL+R9wcQQkoV/VybHAzQYFgbLzUP+bdWt7J6SkruQ2yKzhgoFYHuWQmK/uZ1yYNs8tRZUMTEXbWpeki0Wy4WVZfo6I6w78VD70oV3shhWO3cpOW/usifYnbJuneHsIuEWWOFr9PRAq2m0DjrhkVl1qgdFi2PG9Uwgz8O/9FUCa/w5aG2gNqW4Oobb1Fe8IM18xDpyRgBOb3nkCl9LDeQOgXeMOMhM35TZB/oPLLjh+pwsS47SpeWgamCj+kUVLT6b0PXGrVB5Hg05n3RmcU8IWx/cpo8lmom3kCZOYxswTjoJZ/wofa8/7V5Ut8kKFTweZ0qU5I2kVdRZ7HK1Jhd6EX1gJi3nhRCLIzsl+4ZS7vai28m4mUnyuMugUz2SBN1j/CM+V4vIGf5hRDQTQDx41klKb2d2nEktSmvA2wQZNlAMX3BuhA7PK37GKJq3Aq4VfLdDPf+xuH2v5V0vjumhZhtriMNh2wBfha+v8bM2V/v4ze3H0m8tta+NsWfccf0TemEWpNmYX8LopVD0bm47No7WGD9gu99lWUPvLikky4E6tUr48Sjgx/iMz/xws8fN8drBT6azspknsq2kS1pGY2xLNXBSELSD4oAkskMcs4Vzu99SUJ+0rBPBfLNWqsYe93uFpXvGBK3hVBk3JWTNMcJcwRylNfT7NiGZgy31RxzmHqS706Sa4Rhkno3DA0bKc82oW2u6ysOTaHHrXA/XEBDhtdwFjv/XOOCqp2hYBvXaevZ6ZVk1AYCmPHFZe2VzUYr8DEq/MXokfR5X34v0OL4pNhR7fksM6/lGKj/8+pl/7AORotYE3SLaO2BJnRajY0Gqee/gZpSYKKoIcCmP6y3b05FIMmfNitFVQwARh8JquihN14vYaelAu38wSTGGFeulh7ClQAXlQgQyHI/nmFXoOez3re8Z1sFygwCeI5z/I3gUzGr/d3jPEWRTEDzTqoH9N4o0X8LYsXki4EMau2HY8KLomJp+/i3EIcdaypfpqhPi8b/2w9pPEkQRY9pjrNKEIhpk5KMVHIL4eKV8WgKexaxRjkeR3ozBY51nfsG6CQ2I1uxHYeLiQuWmVJ8+P10RZy+U2y1wTCE7FNSAR2kJ/UwMBkgyhp78oDf9LZCsjRRY7mfpfFHLJ5uW8ERcu4a/BEUINmZBqEjJmJZtid/Bk6xyqIftrrZZizpIeGqLSrTaDNn+5sIzJkK7z1IHDXdYTyoLItjIq9/fN8oX1CBut44N/jUjrWkkN7v5enYwdlGwNnr/Y2uQCNLLPMwdQ2i6JQVqSYtp+dNXFqbw3JzjqHRrWEHWszvpDagLGlMI2cOGlaMvY6bi7dhSLMsIrGUz1U4jQ1FjAC5Wn2VFesbRSixGIhs+P6ioVsuQEOL1gSU+x2n0+xyyJo6D9rtzjZXBuMK6skVETxGoARm541QY5J4U4jy1siM7MhVkfv+1UvhMS89U3sR0jQVuqHADrj5nMnM9KMZsInYuogDwCf5cAdoM/9enjm9/DXGQ79yxWv6hFP7vGW+b9Ae6Z4jvg0e6l9MR4/VebtRYaa5l/nWMfkn39pIc8sUZbLEXDH4xWniEgCd0/a7ga2Ndzm68lAvGuAb2ZDI1rCPyIqvChbdj84l7zzOznnVEwcSukR2gRKBvpLycBEpuyY+LunKaVdp6/h6dCOaasDyQRfQ4yu68KK5ono16RsoJoNKtpHm1QMg5LRo8DgMFDq7At9oRl9GAMivUBcXWCphJ6hbaizT+9p8lkIf2zCxWJpVQWwXLzMLvNpGk5ANYJRma7phSV2pdWloIJkxfVLHu5xkORQdg46wbHNIZ67UoYLKZ+GZVeV+0cJ8FpRXq67k/7EZVChqjWJzKLHPjHJ5DNU7mqMn0QQCJILlxol994uPwHld0bA3UhsHkrsctSL+IIwf6g0757a8mVxPyPGY+4c1rsadtD8f47hMSUDsiKMyZOqzNnrUxiuoIz1gWvsYwVydIhe7Lldtjy5VZXOJRcuXr2BSvXXL32Z1sPhNDikkYVwFQBs/tcBSi/PBYVuv3Gfuex/QP+hV2Vo/q2LLtMJfqQzAE8JGEnway4WeEZPqcB5JvmE7Nuv6JEfMmwHwomne9trDny3MjvpGmNAd9t99cXI9D2DsMdwpcJb2RIub68n4Lk5m784CCM6flDS04zlx/93FwWyjK3YzggDcZtecc1YQXZmNiLPXo2RfS/DtqTyABsksA9iQWgbBXUUaHEstEv8/xCOPdJuQ5x4MF2H/T/r6PHuCp34rvpqaYJmodR/aI4O0DrV9V1zOt5AQBJ2Mhq9Wmx+gQBwW7QrXVnnePsssZs6xAH5aoHKGpuU0j+jlvuWBUxM3x7BVqN56eGDhf3Au648gxDfQHO1a3/UwxBMBpWLbgmz1g4XJ2vJNSzNCa8aaNtDnSSmufNqKagXezB3/f5LxcDMdFXKrIHXmp6GBRMiuLYr+/KndTtl44n03hs9MH3uYsxviLPoJtDDf4KUZJaESeBzMaaJk3fMnMsEmMPizxuYChckCkqudltNhxMAGRzH/iOguMLO0hssM4MjoZzR06kE1ojgL+k8gbnUYDmW8to+rEbZo3Slyf7IBAmOPigOxIHVSDqdEuhe2bs3QnqbpIPzgTnEfv8hkBPG9Rc1GwIAZv8YnBpxFDpQax1N/q+pYOu1BfFh7fq2Rcr2295a3AYSNSTJRVNngX1a6VjWs/wq2k6vWaL2231GZ9dCUlC5MMqrE0qEM6amQ/dAJjMiXxQ152wtD8dcg0juByMBaLcJYALgBHAIBxSn92V7l6cRlfil892PAe9aoDmoQHvrHsgVpWvyxax2K0Ha52Wpl5E5vhTRWBybdOEZBF0RKNaWTNiwhK1V4YI3FwSTsZkOI4ShsaY9PGgVsZzxNPYNT7iMbhqPyh793hpRYW40OmCZAOMUdY7WVXC3htDOpn9aY5aONxTKLwPvxzZiMAHPOlWgsJylfRyVE6+DIavHzU62OI93FimrF+dBSY0cZKcFwhMN+xv2+S6bb5elP0EZDIoqJ8vL9v9mRIKaz2vuzV21Lg/MCwDKwq8bGD8XjC4VSG/KzgPIXCuRZSUWa3BHlzUczELmc8jR+TT283iAyQV9MO0ALxjcWfRYFmU9d4MG+eJtid/P+VKjda0KL8WTumhOLQrHbLdiiswPwI2L8CLpOQdUXa/b0Exo9CGcnCK/Vsf2X852Sd29bteUVugleAzsE2Z0f5Cda4HuA+6c3nnNNgzkZ27kADdIfL1PvXnZtIzzMcGcQM+LA9SiMpdyDWCCZRGituicHUwF31yU5qO5BoergGLr/TS/oBFzGWvWGDzTxqmKPGyIqZGr/HtzknxkB8a2DoDm0El7YhSBdgA" width="64" height="64" alt="" loading="lazy" decoding="async">
+            <span class="math-resource-copy">
+              <span class="math-resource-name">Şeyma Karadereli</span>
+              <span class="math-resource-domain">seymakaradereli.github.io</span>
+            </span>
+            <span class="math-resource-arrow" aria-hidden="true">↗</span>
+          </a>
         </li>
       </ul>
     </section>
