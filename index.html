@@ -15,7 +15,7 @@
       --gold: #c89519;
       --gold-soft: #f5ebcf;
       --line: #dedbd2;
-      --link: #8b6510;
+      --link: #79550d;
     }
 
     * { box-sizing: border-box; }
@@ -162,7 +162,7 @@
     ul { margin: 7px 0 0; padding-left: 19px; }
     li { margin: 5px 0; padding-left: 3px; }
     li::marker { color: var(--gold); }
-    .separator { padding: 0 5px; color: #aaa292; }
+    .separator { padding: 0 5px; color: var(--muted); }
     .note { color: var(--muted); font-style: italic; }
     .project-list li { margin-bottom: 9px; }
 
@@ -210,7 +210,7 @@
       margin-top: 44px;
       padding-top: 16px;
       border-top: 1px solid var(--line);
-      color: #8a8f98;
+      color: var(--muted);
       font-size: 11px;
     }
 
@@ -367,7 +367,10 @@
 <body>
   <main class="resume">
     <header class="resume-header">
-      <img src="profile.jpg" alt="Cahit Erdem Anıl" class="profile-pic">
+      <img src="images/profile-132.webp"
+           srcset="images/profile-132.webp 132w, images/profile-264.webp 264w, images/profile-396.webp 396w"
+           sizes="(max-width: 700px) 112px, 132px"
+           width="132" height="132" alt="Cahit Erdem Anıl" class="profile-pic">
       <h1>Cahit Erdem Anıl</h1>
       <p class="role">Mathematics Undergraduate at Boğaziçi University</p>
       <div class="contact-info">
@@ -413,7 +416,7 @@
         <ul>
           <li>Studied symmetric ribbon links and investigated the question: “Does every ribbon link admit a symmetric union presentation?”</li>
           <li><strong>Collaborative paper:</strong> S. Akdogan, <strong>C. Anil</strong>, T. Barysiuk, C. Comeau, D. Glimp, C. Guleyupoglu, W. Guo, A. Lee, I. Lee, S. Lewis-Monkman, L. Moyar, N. McCormick, A. Oppen, A. Rajwani, H. Shen, Y. Tang, E. Woods, and A. Zupan. <em>Ribbon Numbers of Ribbon Links.</em> In preparation. <a class="doc-link" href="Polymath_reu_ribbonlinks.pdf" target="_blank" rel="noopener noreferrer">Personal log <span aria-hidden="true">↗</span></a></li>
-          <li><strong>Group N project:</strong> W. Guo, C. Comeau, Y. Tang, <strong>C. E. Anil</strong>, and G. Picone. <em>Ribbon Links: Classification up to 11 Crossings.</em> <a class="doc-link" href="polymath-group-n-report.pdf" target="_blank" rel="noopener noreferrer">Report <span aria-hidden="true">↗</span></a><a class="doc-link" href="polymath-group-n-presentation.pdf" target="_blank" rel="noopener noreferrer">Slides <span aria-hidden="true">↗</span></a></li>
+          <li><strong>Group N project:</strong> W. Guo, C. Comeau, Y. Tang, <strong>C. E. Anil</strong>, and G. Picone. <em>Ribbon Links: Classification up to 11 Crossings.</em> <a class="doc-link" href="polymath-group-n-report.pdf" aria-label="Report for Ribbon Links: Classification up to 11 Crossings" target="_blank" rel="noopener noreferrer">Report <span aria-hidden="true">↗</span></a><a class="doc-link" href="polymath-group-n-presentation.pdf" aria-label="Slides for Ribbon Links: Classification up to 11 Crossings" target="_blank" rel="noopener noreferrer">Slides <span aria-hidden="true">↗</span></a></li>
         </ul>
       </div>
 
@@ -434,10 +437,10 @@
     <section>
       <h2>Selected Coursework &amp; Presentations</h2>
       <ul class="project-list">
-        <li><strong>Algebraic Topology (MATH 572) Presentation:</strong> Fundamental groups and homotopy equivalences (Hatcher, Propositions 1.18–1.19). <a class="doc-link" href="hatcher-presentation.pdf" target="_blank" rel="noopener noreferrer">Slides <span aria-hidden="true">↗</span></a></li>
+        <li><strong>Algebraic Topology (MATH 572) Presentation:</strong> Fundamental groups and homotopy equivalences (Hatcher, Propositions 1.18–1.19). <a class="doc-link" href="hatcher-presentation.pdf" aria-label="Slides for the Algebraic Topology presentation" target="_blank" rel="noopener noreferrer">Slides <span aria-hidden="true">↗</span></a></li>
         <li><strong>Algebraic Topology (MATH 572) Notes:</strong> The Seifert–van Kampen theorem, CW complexes, and the Brouwer fixed-point theorem using the long exact sequence. <a class="doc-link" href="alg-topo-homework.pdf" target="_blank" rel="noopener noreferrer">Document <span aria-hidden="true">↗</span></a></li>
-        <li><strong>Differential Geometry Report:</strong> Term project on minimal surfaces. <a class="doc-link" href="minimalsurfacespreentation.pdf" target="_blank" rel="noopener noreferrer">Report <span aria-hidden="true">↗</span></a></li>
-        <li><strong>Symplectic Geometry &amp; Morse Theory:</strong> Seminar talk on Morse theory on symplectic manifolds. <a class="doc-link" href="morsetheorypresenation.pdf" target="_blank" rel="noopener noreferrer">Slides <span aria-hidden="true">↗</span></a></li>
+        <li><strong>Differential Geometry Report:</strong> Term project on minimal surfaces. <a class="doc-link" href="minimalsurfacespreentation.pdf" aria-label="Report on minimal surfaces" target="_blank" rel="noopener noreferrer">Report <span aria-hidden="true">↗</span></a></li>
+        <li><strong>Symplectic Geometry &amp; Morse Theory:</strong> Seminar talk on Morse theory on symplectic manifolds. <a class="doc-link" href="morsetheorypresenation.pdf" aria-label="Slides on Morse theory on symplectic manifolds" target="_blank" rel="noopener noreferrer">Slides <span aria-hidden="true">↗</span></a></li>
         <li><strong>Fourier Analysis (MATH 433):</strong> Presented the proof of mean-square convergence of Fourier series using orthogonal projections and the best-approximation lemma.</li>
         <li><strong>Ribbon Knots Presentation:</strong> Presented REU findings to my TÜBİTAK advisor and adapted the material for a first-year mentee in the TÜBİTAK mentorship program.</li>
         <li><strong>Lecture Notes &amp; Solutions:</strong> Typeset notes and problem solutions for Arithmetic Geometry, Matrix Groups, Advanced Calculus, Metric Spaces, and Fourier Analysis. <a class="doc-link" href="https://www.scribd.com/user/814382327/Cahit-Erdem-Anil" target="_blank" rel="noopener noreferrer">Scribd <span aria-hidden="true">↗</span></a></li>
@@ -457,7 +460,10 @@
       <div class="running-layout">
         <figure class="running-photo">
           <a class="photo-link" href="images/running-track.jpg" data-gallery aria-label="View running photo at full size">
-            <img src="images/running-track.jpg" width="1169" height="1600" alt="Running on an outdoor track beside a grass field." loading="lazy" decoding="async">
+            <img src="images/running-track-384.webp"
+                 srcset="images/running-track-384.webp 384w, images/running-track-640.webp 640w, images/running-track-800.webp 800w"
+                 sizes="auto, (max-width: 600px) min(calc(100vw - 50px), 358px), (max-width: 700px) calc(42.5vw - 35px), (max-width: 952px) calc(42.5vw - 90px), 314px"
+                 width="1169" height="1600" alt="Running on an outdoor track beside a grass field." loading="lazy" decoding="async">
           </a>
           <figcaption>On the track</figcaption>
         </figure>
@@ -478,25 +484,37 @@
       <div class="art-grid">
         <figure class="artwork">
           <a class="photo-link" href="images/portrait-green-yellow.jpg" data-gallery aria-label="View green and yellow portrait at full size">
-            <img src="images/portrait-green-yellow.jpg" width="1536" height="2048" alt="Expressive portrait in green, yellow, grey and black." loading="lazy" decoding="async">
+            <img src="images/portrait-green-yellow-384.webp"
+                 srcset="images/portrait-green-yellow-384.webp 384w, images/portrait-green-yellow-640.webp 640w, images/portrait-green-yellow-800.webp 800w"
+                 sizes="auto, (max-width: 420px) calc(100vw - 50px), (max-width: 600px) calc(50vw - 32px), (max-width: 700px) calc(50vw - 35px), (max-width: 952px) calc(50vw - 100px), 376px"
+                 width="1536" height="2048" alt="Expressive portrait in green, yellow, grey and black." loading="lazy" decoding="async">
           </a>
           <figcaption><span class="art-number" aria-hidden="true">01</span> Portrait in green &amp; yellow</figcaption>
         </figure>
         <figure class="artwork">
           <a class="photo-link" href="images/portrait-gold.jpg" data-gallery aria-label="View gold and green portrait at full size">
-            <img src="images/portrait-gold.jpg" width="750" height="1066" alt="Portrait of a bearded face in gold, orange and green tones." loading="lazy" decoding="async">
+            <img src="images/portrait-gold-384.webp"
+                 srcset="images/portrait-gold-384.webp 384w, images/portrait-gold-640.webp 640w, images/portrait-gold-750.webp 750w"
+                 sizes="auto, (max-width: 420px) calc(100vw - 50px), (max-width: 600px) calc(50vw - 32px), (max-width: 700px) calc(50vw - 35px), (max-width: 952px) calc(50vw - 100px), 376px"
+                 width="750" height="1066" alt="Portrait of a bearded face in gold, orange and green tones." loading="lazy" decoding="async">
           </a>
           <figcaption><span class="art-number" aria-hidden="true">02</span> Portrait in gold &amp; green</figcaption>
         </figure>
         <figure class="artwork">
           <a class="photo-link" href="images/portrait-study-landscape.jpg" data-gallery aria-label="View portrait and hand study at full size">
-            <img src="images/portrait-study-landscape.jpg" width="2048" height="1517" alt="Black portrait study with a hand resting across the forehead, on pale pink paper." loading="lazy" decoding="async">
+            <img src="images/portrait-study-landscape-384.webp"
+                 srcset="images/portrait-study-landscape-384.webp 384w, images/portrait-study-landscape-640.webp 640w, images/portrait-study-landscape-800.webp 800w"
+                 sizes="auto, (max-width: 420px) calc(100vw - 50px), (max-width: 600px) calc(50vw - 32px), (max-width: 700px) calc(50vw - 35px), (max-width: 952px) calc(50vw - 100px), 376px"
+                 width="2048" height="1517" alt="Black portrait study with a hand resting across the forehead, on pale pink paper." loading="lazy" decoding="async">
           </a>
           <figcaption><span class="art-number" aria-hidden="true">03</span> Portrait &amp; hand study</figcaption>
         </figure>
         <figure class="artwork">
           <a class="photo-link" href="images/portrait-study-monochrome.jpg" data-gallery aria-label="View monochrome portrait at full size">
-            <img src="images/portrait-study-monochrome.jpg" width="1071" height="1071" alt="Monochrome portrait sketch with an arm raised over the head." loading="lazy" decoding="async">
+            <img src="images/portrait-study-monochrome-384.webp"
+                 srcset="images/portrait-study-monochrome-384.webp 384w, images/portrait-study-monochrome-640.webp 640w, images/portrait-study-monochrome-800.webp 800w"
+                 sizes="auto, (max-width: 420px) calc(100vw - 50px), (max-width: 600px) calc(50vw - 32px), (max-width: 700px) calc(50vw - 35px), (max-width: 952px) calc(50vw - 100px), 376px"
+                 width="1071" height="1071" alt="Monochrome portrait sketch with an arm raised over the head." loading="lazy" decoding="async">
           </a>
           <figcaption><span class="art-number" aria-hidden="true">04</span> Monochrome portrait</figcaption>
         </figure>
