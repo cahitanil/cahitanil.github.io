@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://cahitanil.github.io/sitemap.xml
