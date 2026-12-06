@@ -317,6 +317,39 @@
         width: min(340px, calc((100vw - 1056px) / 2 - 48px));
       }
     }
+    .participant-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 32px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .participant-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line, #dedbd2);
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+    .participant-list li:nth-child(-n + 2) {
+      border-top: 1px solid var(--line, #dedbd2);
+    }
+    .participant-list a,
+    .participant-name-plain {
+      font-weight: 600;
+    }
+    .participant-affiliation {
+      color: var(--muted, #535d6b);
+      font-size: 0.92rem;
+    }
+    @media (max-width: 700px) {
+      .participant-list {
+        grid-template-columns: 1fr;
+      }
+      .participant-list li:nth-child(2) {
+        border-top: 0;
+      }
+    }
   </style>
 </head>
 <body>
@@ -451,7 +484,7 @@
           </tr>
           <tr>
             <th scope="row">15:15–15:45</th>
-            <td>Explicit Local Class Field Theory via Lubin–Tate Theory<span><a href="https://www.linkedin.com/in/kayra-bolat-ba9840257/">Kayra Bolat</a></span>
+            <td>Explicit Local Class Field Theory via Lubin–Tate Theory<span>Kayra Bolat</span>
               <div class="talk-reports">
                 <a href="kayrabolat.pdf" type="application/pdf" aria-label="Project report by Kayra Bolat (PDF)">Project report (PDF)</a>
               </div>
@@ -555,7 +588,7 @@
       <article class="talk-abstract" id="abstract-lubin-tate-theory" aria-labelledby="abstract-lubin-tate-theory-heading">
         <h3 id="abstract-lubin-tate-theory-heading">Explicit Local Class Field Theory via Lubin–Tate Theory</h3>
         <p class="abstract-meta">
-          <strong>Presenter:</strong> <a href="https://www.linkedin.com/in/kayra-bolat-ba9840257/">Kayra Bolat</a><br>
+          <strong>Presenter:</strong> Kayra Bolat<br>
           <strong>Advisor:</strong> <a href="https://math.bogazici.edu.tr/tr/personel/kazim-ilhan-ikeda/4275">Kazım İlhan İkeda</a>
         </p>
         <p class="abstract-body">Let <var>K</var> be a local field. This talk will first develop the notion of local fields and their properties, and establish a continuous injective homomorphism called the reciprocity map between <var>K</var><sup>*</sup> and Gal(<var>K</var><sup>ab</sup> | <var>K</var>). Instead of the classic methods involving cohomology of groups, this method uses formal group laws and topological properties of local fields to construct a family of extensions for which the reciprocity map is given explicitly. The reciprocity map for the maximal abelian extension is then given by showing that each abelian extension is contained in an extension of this family. In this way, this method gives an explicit description of the reciprocity map where classical methods fail to do so.</p>
@@ -788,6 +821,40 @@
     <span class="math-resource-arrow" aria-hidden="true">↗</span>
   </a>
 </li>
+      </ul>
+    </section>
+    <section class="content-section selected-participants" aria-labelledby="selected-participants-heading">
+      <h2 id="selected-participants-heading">Selected participants</h2>
+      <ul class="participant-list">
+        <li><a href="https://cahitanil.github.io/">Cahit Erdem Anıl</a> <span class="participant-affiliation">(Boğaziçi Üniversitesi)</span></li>
+        <li><a href="https://www.linkedin.com/in/berk--aydemir/">Berk Aydemir</a></li>
+        <li><a href="https://www.linkedin.com/in/yagiz-kaan-aydogdu/">Yağız Kaan Aydoğdu</a> <span class="participant-affiliation">(Boğaziçi Üniversitesi)</span></li>
+        <li><span class="participant-name-plain">Emre Bektaş</span> <span class="participant-affiliation">(Boğaziçi Üniversitesi)</span></li>
+        <li><a href="https://kubrakbenli.wixsite.com/kubrabenli">Kübra Benli</a> <span class="participant-affiliation">(Boğaziçi Üniversitesi)</span></li>
+        <li><span class="participant-name-plain">Kayra Bolat</span> <span class="participant-affiliation">(Boğaziçi Üniversitesi)</span></li>
+        <li><a href="https://www.linkedin.com/in/erdem-efe-delen-340352206/">Erdem Efe Delen</a> <span class="participant-affiliation">(Boğaziçi Üniversitesi)</span></li>
+        <li><a href="https://www.linkedin.com/in/yusuf-demir-9ab304256/">Yusuf Demir</a> <span class="participant-affiliation">(Boğaziçi Üniversitesi)</span></li>
+        <li><span class="participant-name-plain">Celal Devret</span> <span class="participant-affiliation">(Sabancı Üniversitesi)</span></li>
+        <li><a href="https://ayhan-gunaydin.github.io/">Ayhan Günaydın</a> <span class="participant-affiliation">(Boğaziçi Üniversitesi)</span></li>
+        <li><a href="https://www.linkedin.com/in/yusuf-erenay-g%C3%BCner-48a25a1a4/">Yusuf Erenay Güner</a> <span class="participant-affiliation">(Boğaziçi Üniversitesi)</span></li>
+        <li><a href="https://math.bogazici.edu.tr/en/personel/tugrul-burak-gurel/189">Burak Gürel</a> <span class="participant-affiliation">(Boğaziçi Üniversitesi)</span></li>
+        <li><a href="https://www.linkedin.com/in/ronahihaykir/">Ronahi Haykır</a> <span class="participant-affiliation">(Boğaziçi Üniversitesi)</span></li>
+        <li><a href="https://sites.google.com/view/uislak">Ümit Işlak</a> <span class="participant-affiliation">(Boğaziçi Üniversitesi)</span></li>
+        <li><a href="https://math.bogazici.edu.tr/en/personel/kazim-ilhan-ikeda/4275">Kazım İlhan İkeda</a> <span class="participant-affiliation">(Boğaziçi Üniversitesi)</span></li>
+        <li><a href="https://math.bogazici.edu.tr/en/personel/yasemin-kara/4703">Yasemin Kara</a> <span class="participant-affiliation">(Boğaziçi Üniversitesi)</span></li>
+        <li><a href="https://seymakaradereli.github.io/">Şeyma Karadereli</a> <span class="participant-affiliation">(Boğaziçi Üniversitesi)</span></li>
+        <li><a href="https://www.linkedin.com/in/yi%C4%9Fit-can-karaka%C5%9F-59b5902b0/">Yiğit Can Karakaş</a> <span class="participant-affiliation">(Boğaziçi Üniversitesi)</span></li>
+        <li><a href="https://www.linkedin.com/in/salih-erdem-kocak/">Salih Erdem Koçak</a> <span class="participant-affiliation">(Boğaziçi Üniversitesi)</span></li>
+        <li><a href="https://www.linkedin.com/in/tunaonat/">Tuna Onat</a> <span class="participant-affiliation">(Boğaziçi Üniversitesi)</span></li>
+        <li><a href="https://feritozturk.github.io/here/">Ferit Öztürk</a> <span class="participant-affiliation">(Boğaziçi Üniversitesi)</span></li>
+        <li><a href="https://math.bogazici.edu.tr/en/personel/betul-tanbay/170">Betül Tanbay</a> <span class="participant-affiliation">(Boğaziçi Üniversitesi)</span></li>
+        <li><a href="https://math.bogazici.edu.tr/en/personel/muge-taskin-aydin/3343">Müge Taşkın Aydın</a> <span class="participant-affiliation">(Boğaziçi Üniversitesi)</span></li>
+        <li><a href="https://math.bogazici.edu.tr/en/personel/muhammed-ikbal-ulvi/5737">Muhammed İkbal Ulvi</a> <span class="participant-affiliation">(Boğaziçi Üniversitesi)</span></li>
+        <li><a href="https://math.bogazici.edu.tr/en/personel/cem-yalcin-yildirim/216">Cem Yalçın Yıldırım</a> <span class="participant-affiliation">(Boğaziçi Üniversitesi)</span></li>
+        <li><a href="https://www.linkedin.com/in/bengisuylmz/">Bengisu Yılmaz</a> <span class="participant-affiliation">(Boğaziçi Üniversitesi)</span></li>
+        <li><a href="https://math.bogazici.edu.tr/en/personel/oguz-yilmaz/5459">Oğuz Yılmaz</a> <span class="participant-affiliation">(Boğaziçi Üniversitesi)</span></li>
+        <li><a href="https://www.linkedin.com/in/sarp-y%C4%B1lmaz-a578a0311/">Sarp Yılmaz</a> <span class="participant-affiliation">(İstanbul Teknik Üniversitesi)</span></li>
+        <li><a href="https://www.linkedin.com/in/ibrahim-y%C3%BCksel-a91103255/">İbrahim Yüksel</a> <span class="participant-affiliation">(Boğaziçi Üniversitesi)</span></li>
       </ul>
     </section>
   </main>
