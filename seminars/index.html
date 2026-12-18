@@ -195,6 +195,38 @@
       background: var(--ink);
       text-decoration: underline;
     }
+    .fall-date-link {
+      display: inline-grid;
+      gap: 3px;
+      max-width: 100%;
+      margin-top: 16px;
+      padding: 14px 18px;
+      border: 2px solid var(--gold);
+      border-radius: 4px;
+      background: var(--ink);
+      color: var(--paper);
+      text-decoration: none;
+      box-shadow: 0 6px 16px rgba(32, 42, 58, 0.16);
+    }
+    .fall-date-link:hover {
+      background: var(--link);
+      text-decoration: underline;
+    }
+    .fall-date-label {
+      color: #f3cf72;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .fall-date-link strong {
+      font-family: var(--serif);
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+    }
+    .fall-date-action {
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
     .preface {
       max-width: 68ch;
     }
@@ -304,6 +336,11 @@
         <p class="eyebrow">Boğaziçi University · Department of Mathematics</p>
         <h1>MATH 490 Undergraduate Project Seminars</h1>
         <p class="intro">Read the students’ final research reports, explore talk abstracts, and see the full Spring 2026 schedule.</p>
+        <a class="fall-date-link" href="fall-2026/">
+          <span class="fall-date-label">New date announced · Fall 2026</span>
+          <strong><time datetime="2026-12-24">Thursday, December 24, 2026</time></strong>
+          <span class="fall-date-action">View event details <span aria-hidden="true">→</span></span>
+        </a>
         <a class="spring-program-link" href="spring-2026/">View Spring 2026 program and reports</a>
       </div>
       <figure class="group-photo">
