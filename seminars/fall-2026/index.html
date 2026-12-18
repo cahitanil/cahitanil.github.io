@@ -83,6 +83,28 @@
       color: var(--muted);
       font-size: 0.82rem;
     }
+    .talk-abstract {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 2rem;
+    }
+    .talk-abstract h3 {
+      margin: 0 0 0.75rem;
+      font-size: 1.125rem;
+      line-height: 1.4;
+    }
+    .talk-abstract .abstract-meta {
+      margin: 0 0 1rem;
+      font-size: 0.95em;
+      line-height: 1.65;
+    }
+    .talk-abstract .abstract-body {
+      max-width: 78ch;
+      margin: 0;
+      line-height: 1.75;
+      overflow-wrap: break-word;
+    }
     @media (max-width: 700px) {
       .info-grid, .committee-grid, .photo-grid { grid-template-columns: 1fr; }
       .page-nav { gap: 8px 14px; }
@@ -138,7 +160,7 @@
     <section class="content-section" id="participants" aria-labelledby="participants-heading">
       <h2 id="participants-heading">Participants</h2>
       <div class="status-note">
-        <p>Participant and project-group information will be published when confirmed.</p>
+        <p>Additional participant and project-group information will be published when confirmed.</p>
       </div>
     </section>
 
@@ -159,15 +181,20 @@
 
     <section class="content-section" id="abstracts" aria-labelledby="abstracts-heading">
       <h2 id="abstracts-heading">Talk abstracts</h2>
-      <div class="status-note">
-        <p>Talk titles and abstracts will be added after the project presentations are confirmed.</p>
-      </div>
+      <article class="talk-abstract" id="abstract-homotopy-type-theory" aria-labelledby="abstract-homotopy-type-theory-heading">
+        <h3 id="abstract-homotopy-type-theory-heading">Homotopy Type Theory</h3>
+        <p class="abstract-meta">
+          <strong>Presenter:</strong> <a href="https://www.linkedin.com/in/doruk-aydemir-41146b397/">Doruk Aydemir</a><br>
+          <strong>Advisor:</strong> <a href="https://math.bogazici.edu.tr/tr/personel/kazim-ilhan-ikeda/4275">Kazım İlhan İkeda</a>
+        </p>
+        <p class="abstract-body">HoTT is a formalism that can be used as a self-contained foundation for mathematics. It grew out of lambda calculus and provides a more natural setting for category theory and algebraic topology. Both mathematical structures and logical propositions are treated as types.</p>
+      </article>
     </section>
 
     <section class="content-section" id="speakers" aria-labelledby="speakers-heading">
       <h2 id="speakers-heading">Speakers</h2>
       <div class="status-note">
-        <p>Presenter and speaker information will be announced with the schedule.</p>
+        <p>Additional presenter and speaker information will be announced with the schedule.</p>
       </div>
     </section>
 
