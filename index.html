@@ -7,9 +7,21 @@
   <meta http-equiv="Content-Security-Policy"
         content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none';
                  img-src 'self'; style-src 'unsafe-inline';
-                 script-src 'sha256-Xo+S2BSLFzCVubQLe8rDoLqd1seMb+H5azRTovWBj/Y=';
+                 script-src 'sha256-Xo+S2BSLFzCVubQLe8rDoLqd1seMb+H5azRTovWBj/Y=' 'sha256-XdOmkzwEzecXmr8tBetzOoQ33mcHJuWdJAFiVm0r0F0=';
                  require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (() => {
+      const isSmallTouchScreen = navigator.maxTouchPoints > 0
+        && Math.min(screen.width, screen.height) <= 600;
+      const isDesktopRequest = navigator.userAgentData
+        ? !navigator.userAgentData.mobile
+        : !/(iPhone|iPod|Android|Mobile)/i.test(navigator.userAgent);
+      if (isSmallTouchScreen && isDesktopRequest) {
+        document.querySelector('meta[name="viewport"]').content = 'width=1024';
+      }
+    })();
+  </script>
   <meta name="description" content="CV of Cahit Erdem Anıl, a mathematics undergraduate at Boğaziçi University, with research on ribbon links, selected coursework, and seminar presentations.">
   <title>Cahit Erdem Anıl — Curriculum Vitae</title>
   <link rel="canonical" href="https://cahitanil.github.io/">
