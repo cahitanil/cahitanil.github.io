@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy"
         content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none';
-                 connect-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline';
+                 script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline';
                  require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Fall 2026 MATH 490 Undergraduate Project Seminar at Boğaziçi University: venue information, participants, schedule, abstracts, speakers, and organizing committees.">
@@ -110,6 +110,22 @@
       .page-nav { gap: 8px 14px; }
     }
   </style>
+  <link rel="stylesheet" href="retro.css">
+  <!-- Fall 2026 Easter egg references
+    https://github.com/Lmendev/CartoonNetwork-2000-Clone
+    https://codepen.io/Puika/pen/dyJKGL
+    https://fructisfans.neocities.org/Links
+    https://www.w3.org/TR/WD-html32-960909
+    https://web.deu.edu.tr/doc/oreily/web/html/appd_01.html
+    https://www.abc.se/~gw/spec/html3_2.html
+    https://kiwiwiki.nz/htmltest/html-test-page.html
+    https://www.htmlhelp.com/distribution/wilbur.pdf
+    http://ejazz.50megs.com/CH5.HTM
+    https://jkorpela.fi/HTML3.2/5.1.html
+    https://echoecho.com/documentationframe.htm?html20/html-spec_8.html
+    https://github.com/topics/90s-web
+  -->
+  <script defer src="radio.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -122,9 +138,80 @@
       <a href="#speakers">Speakers</a>
       <a href="#committees">Committees</a>
       <a href="#photos">Photos</a>
+      <label class="egg">
+        <input type="checkbox" id="retro" aria-label="Easter egg: classic HTML view">
+        <span class="enter">Easter egg</span>
+        <span class="leave">Back to modern view</span>
+      </label>
+      <label class="motion"><input type="checkbox" id="pause"> Pause GIFs</label>
     </nav>
   </header>
 
+  <aside class="radio" aria-label="Seminar radio">
+    <div class="deck">
+      <div class="rail" id="grip" title="Drag to move · Double-click to roll up">
+        <button id="skin" title="Change skin" aria-label="Change skin">ϟ</button>
+        <a href="https://github.com/captbaritone/webamp" target="_blank" rel="noopener" title="Webamp on GitHub" aria-label="MATHAMP · Webamp on GitHub">MATHAMP</a>
+        <button id="dock" title="Reset position" aria-label="Reset position">▣</button>
+        <button id="shade" title="Roll up or expand" aria-label="Roll up or expand" aria-expanded="true">−</button>
+      </div>
+      <div class="display">
+        <div class="screen"><span id="clock">00:00</span><div id="bars" aria-hidden="true"></div></div>
+        <div class="readout">
+          <div id="track"></div>
+          <div class="source"><span id="state" role="status">READY</span> YouTube <button id="vis" aria-expanded="true" aria-controls="visual">VIS</button></div>
+          <label>VOL <input id="volume" type="range" value="75" aria-label="Volume"></label>
+        </div>
+      </div>
+      <input id="seek" type="range" value="0" aria-label="Seek in seconds" disabled>
+      <div class="keys">
+        <button id="prev" aria-label="Previous track">
+          <svg aria-hidden="true" viewBox="0 0 16 14"><path d="M1 1h3v12H1z M6 7l8-6v12z"/></svg>
+        </button>
+        <button id="play" aria-label="Play in YouTube window">
+          <svg aria-hidden="true" viewBox="0 0 16 14"><path d="M3 1l11 6-11 6z"/></svg>
+        </button>
+        <button id="hold" aria-label="Pause">
+          <svg aria-hidden="true" viewBox="0 0 16 14"><path d="M2 1h4v12H2z M10 1h4v12h-4z"/></svg>
+        </button>
+        <button id="stop" aria-label="Stop">
+          <svg aria-hidden="true" viewBox="0 0 16 14"><path d="M2 1h12v12H2z"/></svg>
+        </button>
+        <button id="next" aria-label="Next track">
+          <svg aria-hidden="true" viewBox="0 0 16 14"><path d="M12 1h3v12h-3z M2 1l8 6-8 6z"/></svg>
+        </button>
+        <button id="repeat" aria-label="Repeat playlist" aria-pressed="false">
+          <svg aria-hidden="true" viewBox="0 0 16 14"><path d="M1 6V2h11V0l4 3-4 3V4H3v2z M15 8v4H4v2l-4-3 4-3v2h9V8z"/></svg>
+        </button>
+        <button id="pl" aria-expanded="true" aria-controls="songs">PL</button>
+      </div>
+    </div>
+    <div id="visual" class="deck analyzer" aria-hidden="true">
+      <div class="rail">MATHAMP VISUALIZER</div>
+      <div class="scope"></div>
+      <div class="levels"><i style="--delay:-0.00s;--level:55%"></i><i style="--delay:-0.23s;--level:72%"></i><i style="--delay:-0.46s;--level:40%"></i><i style="--delay:-0.69s;--level:30%"></i><i style="--delay:-0.92s;--level:45%"></i><i style="--delay:-1.15s;--level:62%"></i><i style="--delay:-1.38s;--level:52%"></i><i style="--delay:-1.61s;--level:35%"></i><i style="--delay:-1.84s;--level:60%"></i><i style="--delay:-2.07s;--level:68%"></i><i style="--delay:-2.30s;--level:48%"></i></div>
+    </div>
+    <div class="deck" id="songs">
+      <div class="rail">MATHAMP PLAYLIST</div>
+      <div class="queue">
+      <button data-video="Qp90IInq2zo"><span>1. Pablo · Khronos Beats</span><time>3:26</time></button>
+      <button data-video="-pvROkrmD4A"><span>2. Who Shot Ya?</span><time>5:11</time></button>
+      <button data-video="4x6ocwz9LZI"><span>3. Hungry</span><time>3:13</time></button>
+      <button data-video="SZwXr1wbW3Y"><span>4. Knowledge</span><time>3:14</time></button>
+      <button data-video="KTQ84xb9tfo"><span>5. Remember 93</span><time>3:41</time></button>
+      <button data-video="o2OOY-GXUDU"><span>6. Psycho</span><time>3:11</time></button>
+      <button data-video="JxzugZwfH4M"><span>7. El Patron</span><time>3:05</time></button>
+      <button data-video="ud7BXdOEhy4"><span>8. B.I.G × 2Pac Type Beat</span><time>2:22</time></button>
+      <button data-video="d55jMke4reA"><span>9. 80s Baby</span><time>3:40</time></button>
+      <button data-video="kluOSiDmYeA"><span>10. Crooklyn</span><time>4:53</time></button>
+      <button data-video="6hdQyYRM4mw"><span>11. Mundi</span><time>2:31</time></button>
+      <button data-video="nZot7aviM7I"><span>12. Mic Check</span><time>3:33</time></button>
+      <button data-video="XhCFeGZ5Qqk"><span>13. Jadakiss · Why</span><time>4:01</time></button>
+      <button data-video="0JiQPoxkKRE"><span>14. Path Of Glory</span><time>5:05</time></button>
+      </div>
+      <footer><a href="https://www.youtube.com/playlist?list=PLC71r9WZ9FuvZieOgH9VGh1deP4HTsaDD" target="_blank" rel="noopener">East Coast Instrumentals ↗</a> · 14</footer>
+    </div>
+  </aside>
   <main class="wrap">
     <header class="hero">
       <div>
@@ -216,19 +303,20 @@
       <h2 id="photos-heading">Photos</h2>
       <div class="photo-grid">
         <figure class="photo-card">
-          <img src="robert-college.jpg" width="865" height="551" loading="lazy"
+          <img src="robert-college.jpg?v=142acfe5" width="865" height="551" loading="lazy"
                alt="Historical view of a building at Robert College."
                decoding="async">
           <figcaption>Anderson Hall (TB), 1913</figcaption>
         </figure>
         <figure class="photo-card">
-          <img src="anderson-hall-old.jpg" width="491" height="377" loading="lazy"
+          <img src="anderson-hall-old.jpg?v=2fe0c577" width="491" height="377" loading="lazy"
                alt="Anderson Hall at Robert College, photographed in 1922."
                decoding="async">
           <figcaption>Anderson Hall (TB), 1922</figcaption>
         </figure>
       </div>
     </section>
+    <footer class="signature" lang="tr">imza:<span>cahit</span> <span>erdem</span> <span>anıl</span></footer>
   </main>
 </body>
 </html>
