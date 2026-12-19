@@ -122,7 +122,7 @@
       .page-nav { gap: 8px 14px; }
     }
   </style>
-  <link rel="stylesheet" href="retro.css?v=20261219-pixel-art-2">
+  <link rel="stylesheet" href="retro.css?v=20261220-knot-explorer-1">
   <!-- Fall 2026 Easter egg references
     https://github.com/Lmendev/CartoonNetwork-2000-Clone
     https://codepen.io/Puika/pen/dyJKGL
@@ -387,31 +387,71 @@
     </section>
     <footer class="signature" lang="tr">imza:<span>cahit</span> <span>erdem</span> <span>anıl</span></footer>
   </main>
-  <section class="hopf-demo" aria-labelledby="hopf-title">
-    <h2 id="hopf-title">Hopf fibration · S³ → S²</h2>
-    <label class="hopf-controls" for="hopf-mode">
-      <span>Choose an animation:</span>
-      <select id="hopf-mode">
-        <option value="pair">Hopf link pair</option>
-        <option value="equator">Equator fibers</option>
-        <option value="latitude">Latitude torus</option>
-        <option value="band">Hopf band</option>
-        <option value="meridian">Meridian path</option>
-        <option value="spiral">Spherical spiral</option>
-        <option value="six">Six-fiber view</option>
-      </select>
-    </label>
-    <p class="hopf-intro">Each colored loop is a circle fiber; matching points on the sphere show where those fibers project.</p>
-    <canvas id="hopf-canvas" width="960" height="540" role="img"
-            aria-label="Rotating Hopf fibration: linked colored circle fibers and their matching points on a sphere.">
-      A rotating visualization of linked circle fibers above their matching points on a sphere.
-    </canvas>
-    <p class="hopf-sources">
+  <section class="knot-demo" aria-labelledby="knot-title">
+    <h2 id="knot-title">Torus Knot Explorer · T(p, q)</h2>
+    <div class="knot-layout">
+      <div class="knot-controls">
+        <label class="knot-field" for="knot-view">
+          <span>Diagram view</span>
+          <select id="knot-view">
+            <option value="braid">2D braid closure</option>
+            <option value="torus">3D torus knot</option>
+          </select>
+        </label>
+        <label class="knot-field" for="knot-p">
+          <span>Strand winding p <output id="knot-p-value" for="knot-p">2</output></span>
+          <input id="knot-p" type="range" min="2" max="7" value="2">
+        </label>
+        <label class="knot-field" for="knot-q">
+          <span>Word repeats q <output id="knot-q-value" for="knot-q">3</output></span>
+          <input id="knot-q" type="range" min="2" max="7" value="3">
+        </label>
+        <label class="knot-field" for="knot-speed">
+          <span>Auto-rotate speed <output id="knot-speed-value" for="knot-speed">1.2</output></span>
+          <input id="knot-speed" type="range" min="0" max="2.4" step="0.1" value="1.2">
+        </label>
+        <div class="knot-checks">
+          <label><input id="knot-mirror" type="checkbox"> Mirror braid</label>
+          <label><input id="knot-signs" type="checkbox" checked> Show crossing signs</label>
+          <label><input id="knot-rotate" type="checkbox" checked> Auto-rotate</label>
+        </div>
+        <div class="knot-buttons">
+          <button id="knot-preset" type="button">Cycle presets</button>
+          <button id="knot-swap" type="button">Swap p ↔ q</button>
+          <button id="knot-reset" type="button">Reset</button>
+        </div>
+        <p class="knot-live">Live from the current diagram</p>
+        <dl class="knot-stats">
+          <div><dt>Crossings</dt><dd id="knot-crossings">3</dd></div>
+          <div><dt>Writhe</dt><dd id="knot-writhe">+3</dd></div>
+          <div><dt>Link components</dt><dd id="knot-components">1 (knot)</dd></div>
+          <div><dt>Minimal crossings</dt><dd id="knot-minimal">3</dd></div>
+        </dl>
+        <p id="knot-status" class="knot-status" role="status">Drag the 3D view to rotate the knot.</p>
+      </div>
+      <div class="knot-stage">
+        <canvas id="knot-braid" width="960" height="540" role="img"
+                aria-label="Interactive 2D braid closure of a torus knot.">
+          A 2D braid diagram of the selected torus knot.
+        </canvas>
+        <canvas id="knot-torus" width="960" height="540" role="img" hidden
+                aria-label="Rotating 3D torus knot. Drag to rotate.">
+          A 3D torus knot. Drag to rotate.
+        </canvas>
+        <p id="knot-hint" class="knot-hint">The braid word (σ₁σ₂⋯σₚ₋₁)ᑫ is closed by joining endpoints with matching numbers.</p>
+      </div>
+    </div>
+    <details class="knot-how">
+      <summary>How it works</summary>
+      <p>The 2D view draws the braid closure and reports its crossings, writhe, and link components. The 3D view traces T(p, q) on a torus; drag to change the projection, or let it rotate.</p>
+    </details>
+    <p class="knot-sources">
       References:
       <a href="https://github.com/mo-geometry/hopf_fibration" target="_blank" rel="noopener noreferrer">Mo Geometry</a>,
-      <a href="https://github.com/nilesjohnson/hopf_fibration" target="_blank" rel="noopener noreferrer">Niles Johnson</a>.
+      <a href="https://github.com/nilesjohnson/hopf_fibration" target="_blank" rel="noopener noreferrer">Niles Johnson</a>,
+      <a href="https://www.mysimulator.uk/math/knot-theory-invariants/" target="_blank" rel="noopener noreferrer">Torus Knots: Writhe &amp; Crossing-Sign Explorer</a>.
     </p>
   </section>
-  <script defer src="hopf.js"></script>
+  <script defer src="knot-demo.js"></script>
 </body>
 </html>
