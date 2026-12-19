@@ -186,7 +186,7 @@ body:has(#retro:checked) {
 .professor-stickers { display: none; }
 body:has(#retro:checked) .professor-stickers {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: stretch;
   gap: 12px;
   margin: 12px 0;
@@ -255,6 +255,9 @@ body:has(#retro:checked) .professor-sticker img {
   body:has(#retro:checked):not(:has(#pause:checked)) .professor-umit {
     animation: professor-bob 3.9s steps(2, end) -0.7s infinite;
   }
+  body:has(#retro:checked):not(:has(#pause:checked)) .professor-ihsan {
+    animation: professor-bob 4.5s steps(2, end) -1.1s infinite reverse;
+  }
   @keyframes professor-bob {
     0%, 100% { transform: translateY(0) rotate(0deg); }
     25% { transform: translateY(-4px) rotate(-1deg); }
@@ -263,7 +266,11 @@ body:has(#retro:checked) .professor-sticker img {
   }
 }
 @media (max-width: 700px) {
-  body:has(#retro:checked) .professor-stickers { gap: 8px; padding: 8px; }
+  body:has(#retro:checked) .professor-stickers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 8px;
+  }
   body:has(#retro:checked) .professor-sticker { padding: 6px; font-size: 11px; }
 }
 
