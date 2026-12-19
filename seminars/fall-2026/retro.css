@@ -183,6 +183,90 @@ body:has(#retro:checked) {
   }
 }
 
+.professor-stickers { display: none; }
+body:has(#retro:checked) .professor-stickers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 12px;
+  margin: 12px 0;
+  padding: 12px;
+  border: 4px ridge #e3c36c;
+  background:
+    linear-gradient(90deg, transparent 24px, #ffffff0b 25px),
+    linear-gradient(transparent 24px, #ffffff0b 25px),
+    #17152f;
+  background-size: 25px 25px;
+  box-shadow: 5px 5px 0 #090916;
+}
+body:has(#retro:checked) .pixel-gallery-title {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 5px 8px;
+  border-bottom: 2px solid #5b527e;
+  color: #ffe486;
+  font: bold 12px/1.3 "Courier New", monospace;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-shadow: 2px 2px #6c315f;
+}
+body:has(#retro:checked) .pixel-gallery-title span { color: #ffae67; }
+body:has(#retro:checked) .professor-sticker {
+  min-width: 0;
+  padding: 8px;
+  border: 3px solid #9a8fc3;
+  background: #302b54;
+  box-shadow: 3px 3px 0 #090916;
+  transition: transform 120ms steps(2, end), background-color 120ms steps(2, end);
+}
+body:has(#retro:checked) .professor-sticker {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  font: bold 13px/1.2 "Courier New", monospace;
+}
+body:has(#retro:checked) .professor-sticker:visited { color: white; }
+body:has(#retro:checked) .professor-sticker:hover,
+body:has(#retro:checked) .professor-sticker:focus-visible {
+  transform: translateY(-4px);
+  background: #484071;
+}
+body:has(#retro:checked) .professor-sticker img {
+  width: min(120px, 100%);
+  height: auto;
+  aspect-ratio: 1;
+  border: 4px solid #141323;
+  outline: 3px solid #e8c86d;
+  border-radius: 0;
+  image-rendering: pixelated;
+  object-fit: cover;
+  background: #8bd3d3;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:has(#retro:checked):not(:has(#pause:checked)) .professor-kazim {
+    animation: professor-bob 3.6s steps(2, end) infinite;
+  }
+  body:has(#retro:checked):not(:has(#pause:checked)) .professor-ozlem {
+    animation: professor-bob 4.2s steps(2, end) -1.4s infinite reverse;
+  }
+  body:has(#retro:checked):not(:has(#pause:checked)) .professor-umit {
+    animation: professor-bob 3.9s steps(2, end) -0.7s infinite;
+  }
+  @keyframes professor-bob {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-4px) rotate(-1deg); }
+    50% { transform: translateY(0) rotate(0deg); }
+    75% { transform: translateY(-2px) rotate(1deg); }
+  }
+}
+@media (max-width: 700px) {
+  body:has(#retro:checked) .professor-stickers { gap: 8px; padding: 8px; }
+  body:has(#retro:checked) .professor-sticker { padding: 6px; font-size: 11px; }
+}
+
 .radio {
   display:none;
   width:min(100%, 290px);
