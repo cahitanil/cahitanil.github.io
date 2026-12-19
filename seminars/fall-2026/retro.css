@@ -240,25 +240,26 @@ body:has(#retro:checked) .hopf-demo {
   body:has(#retro:checked) .radio {
     position: relative;
     width: min(calc(100% - 72px), 290px);
+    --sticker-width: min(calc((100vw - min(100vw - 96px, 290px)) / 2 - 20px), 142px);
   }
   body:has(#retro:checked) .radio::before,
   body:has(#retro:checked) .radio::after {
     content: "";
     position: absolute;
     top: 0;
-    width: clamp(20px, 9vw, 40px);
+    width: var(--sticker-width);
     aspect-ratio: 144 / 468;
     image-rendering: pixelated;
     pointer-events: none;
   }
   body:has(#retro:checked) .radio::before {
-    left: calc(-1 * clamp(20px, 9vw, 40px) - 8px);
+    left: calc(-1 * var(--sticker-width) - 8px);
     background:
       var(--temple-sticker) top center / 100% 31.4% no-repeat,
       var(--left) center / contain no-repeat;
   }
   body:has(#retro:checked) .radio::after {
-    right: calc(-1 * clamp(20px, 9vw, 40px) - 8px);
+    right: calc(-1 * var(--sticker-width) - 8px);
     background: var(--right) center / contain no-repeat;
   }
 }
