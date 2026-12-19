@@ -76,7 +76,18 @@ window.addEventListener('message', event => {
   get('seek').max = duration;
   if (!get('seek').matches(':active')) get('seek').value = seconds;
 });
-get('retro').addEventListener('change', stopRadio);
+const transitionOverlay = document.querySelector('.screen-glitch');
+transitionOverlay.addEventListener('animationend', event => {
+  if (event.target === transitionOverlay)
+    document.documentElement.classList.remove('mode-glitch');
+});
+get('retro').addEventListener('change', () => {
+  stopRadio();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.remove('mode-glitch');
+  void transitionOverlay.offsetWidth;
+  document.documentElement.classList.add('mode-glitch');
+});
 window.addEventListener('pagehide', stopRadio);
 
 const radio = document.querySelector('.radio');
