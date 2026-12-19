@@ -156,7 +156,7 @@
         <span class="enter">Easter egg</span>
         <span class="leave">Back to modern view</span>
       </label>
-      <label class="motion"><input type="checkbox" id="pause"> Pause GIFs</label>
+      <label class="motion"><input type="checkbox" id="pause"> Pause animations</label>
     </nav>
   </header>
 
@@ -331,5 +331,31 @@
     </section>
     <footer class="signature" lang="tr">imza:<span>cahit</span> <span>erdem</span> <span>anıl</span></footer>
   </main>
+  <section class="hopf-demo" aria-labelledby="hopf-title">
+    <h2 id="hopf-title">Hopf fibration · S³ → S²</h2>
+    <label class="hopf-controls" for="hopf-mode">
+      <span>Choose an animation:</span>
+      <select id="hopf-mode">
+        <option value="pair">Hopf link pair</option>
+        <option value="equator">Equator fibers</option>
+        <option value="latitude">Latitude torus</option>
+        <option value="band">Hopf band</option>
+        <option value="meridian">Meridian path</option>
+        <option value="spiral">Spherical spiral</option>
+        <option value="six">Six-fiber view</option>
+      </select>
+    </label>
+    <p class="hopf-intro">Each colored loop is a circle fiber; matching points on the sphere show where those fibers project.</p>
+    <canvas id="hopf-canvas" width="960" height="540" role="img"
+            aria-label="Rotating Hopf fibration: linked colored circle fibers and their matching points on a sphere.">
+      A rotating visualization of linked circle fibers above their matching points on a sphere.
+    </canvas>
+    <p class="hopf-sources">
+      References:
+      <a href="https://github.com/mo-geometry/hopf_fibration" target="_blank" rel="noopener noreferrer">Mo Geometry</a>,
+      <a href="https://github.com/nilesjohnson/hopf_fibration" target="_blank" rel="noopener noreferrer">Niles Johnson</a>.
+    </p>
+  </section>
+  <script defer src="hopf.js"></script>
 </body>
 </html>
