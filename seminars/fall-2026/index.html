@@ -83,7 +83,36 @@
     }
     .eyebrow { margin-bottom: 6px; }
     h1 { font-size: clamp(2.6rem, 4.5vw, 3.8rem); }
+    h1 .seminar-number {
+      color: #dfa300;
+      -webkit-text-stroke: 1px var(--ink);
+      text-shadow: 2px 3px 0 rgb(16 35 62 / 24%);
+    }
+    .title-mark {
+      color: var(--gold);
+      font-family: sans-serif;
+      font-size: 0.48em;
+      -webkit-text-stroke: 0;
+      text-shadow: none;
+    }
+    .title-signature {
+      margin: -2px 0 4px;
+      color: var(--muted);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+    }
     .intro { max-width: none; margin-top: 6px; }
+    .edition-label {
+      display: inline-block;
+      margin-right: 8px;
+      padding: 3px 10px;
+      border-left: 3px solid var(--gold);
+      border-radius: 3px;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 0.8em;
+      font-weight: 700;
+    }
     body:not(:has(#retro:checked)) .event-summary {
       border-left: 4px solid var(--gold);
       padding: 12px 22px;
@@ -206,7 +235,7 @@
       body:not(:has(#retro:checked)) {
         --photo-width: min(21vw, 340px);
         --photo-gap: 24px;
-        .wrap { width: min(1524px, calc(100% - 48px)); }
+        .wrap { width: min(1200px, calc(100% - 48px)); }
         main {
           display: grid;
           grid-template-columns: minmax(0, 1fr) var(--photo-width);
@@ -387,8 +416,9 @@
     <header class="hero hero-with-imbm">
       <div>
         <p class="eyebrow">Boğaziçi University · Department of Mathematics</p>
-        <h1>Fall 2026</h1>
-        <p class="intro">MATH 490 Undergraduate Project Seminar</p>
+        <h1><span class="seminar-number">490</span> Seminerleri<sup class="title-mark">*</sup></h1>
+        <p class="title-signature">490seminars</p>
+        <p class="intro"><span class="edition-label">Fall 2026</span>MATH 490 Undergraduate Project Seminar</p>
       </div>
       <div class="event-summary">
         <p class="date-announcement">
