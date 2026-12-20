@@ -119,7 +119,7 @@ body:has(#retro:checked) {
   h1 { color: yellow; letter-spacing: normal; text-shadow: 3px 3px black; }
   .intro { color: white; margin: 8px auto; font-size: 1.3em; }
   .date-announcement { margin: 6px auto; border: 3px outset yellow; padding: 6px; }
-  .date-announcement strong { color: #a00; }
+  .date-announcement strong { color: yellow; }
   .date-announcement time { font-size: 1.15em; }
   .event-details { margin: 8px auto 0; padding: 0; border: none; }
   .event-details span { color: white; }
@@ -133,16 +133,24 @@ body:has(#retro:checked) {
   }
   h2::before { content: "» "; color: yellow; }
   .info-grid, .committee-grid { gap: 0; }
-  .info-card, .committee-card, .status-note, .talk-abstract, .schedule :is(th, td) {
+  .info-card, .committee-card, .talk-abstract, .schedule :is(th, td) {
     margin: 0;
     padding: 10px;
     border: 2px ridge silver;
     border-radius: 0;
     background: var(--paper);
   }
+  .schedule thead th { background: navy; color: white; }
+  .schedule .schedule-break > * { background: var(--tint); }
   .photo-grid { padding: 10px; }
   .photo-card img { height: auto; border: 4px ridge silver; border-radius: 0; }
   figcaption { text-align: center; }
+}
+@media (max-width: 800px) {
+  body:has(#retro:checked) .schedule tbody :is(th, td) {
+    padding: 0 4px;
+    border: none;
+  }
 }
 
 .motion { display: none; }

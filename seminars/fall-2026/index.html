@@ -25,117 +25,213 @@
   <link rel="icon" href="/images/ribbon-logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../seminars.css">
   <style>
+    :root {
+      --ink: #10233e;
+      --muted: #38495e;
+      --line: #c6cbd0;
+      --link: #704500;
+      --gold: #bc8313;
+      --tint: #faf0d6;
+    }
+    .wrap { width: min(1160px, calc(100% - 48px)); }
     .page-nav {
       justify-content: flex-start;
-      gap: 8px 18px;
+      align-items: center;
+      gap: 6px 20px;
+      padding-block: 10px;
     }
-    .page-nav a { font-size: 0.82rem; }
-    .hero { grid-template-columns: minmax(0, 1fr); }
-    .hero > div { max-width: 60ch; }
-    .date-announcement {
-      display: inline-flex;
-      flex-direction: column;
-      gap: 2px;
-      margin: 20px 0 0;
-      padding: 12px 18px;
-      border-left: 5px solid var(--gold);
+    .page-nav a { font-size: 0.875rem; }
+    .page-nav a:hover { text-decoration: underline; }
+    .hero {
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      padding-block: 22px;
+    }
+    .eyebrow { margin-bottom: 6px; }
+    h1 { font-size: clamp(2.6rem, 4.5vw, 3.8rem); }
+    .intro { max-width: none; margin-top: 6px; }
+    body:not(:has(#retro:checked)) .event-summary {
+      border-left: 4px solid var(--gold);
+      padding: 12px 22px;
       background: var(--tint);
-      color: var(--ink);
+    }
+    .date-announcement {
+      display: grid;
+      gap: 2px;
+      margin: 0;
+      line-height: 1.25;
     }
     .date-announcement strong {
       color: var(--link);
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
     }
     .date-announcement time {
       font-family: var(--serif);
-      font-size: clamp(1.35rem, 3vw, 1.8rem);
+      font-size: clamp(1.25rem, 2vw, 1.55rem);
       font-weight: 700;
+    }
+    .event-details { margin: 5px 0 0; padding: 0; border: 0; }
+    .event-details span:first-child { color: var(--ink); font-weight: 600; }
+    main { padding-bottom: 36px; }
+    .content-section { margin-top: 24px; scroll-margin-top: 10px; }
+    .content-section h2 {
+      margin-bottom: 10px;
+      font-size: clamp(1.45rem, 2.6vw, 1.8rem);
       line-height: 1.2;
     }
-    .info-grid, .committee-grid {
+
+    .schedule-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 3px 16px;
+      margin-bottom: 10px;
+    }
+    .schedule-heading h2, .schedule-heading p { margin: 0; }
+    .schedule-heading p { color: var(--muted); font-size: 0.9rem; }
+    .schedule { line-height: 1.35; font-size: 0.94rem; }
+    .schedule th, .schedule td { padding: 9px 12px; vertical-align: middle; }
+    .schedule thead { background: var(--ink); color: var(--paper); }
+    @media (min-width: 801px) {
+      .schedule tbody th { width: 7.25rem; }
+      .schedule .speaker { width: 11rem; }
+      .schedule .advisor { width: 10.5rem; }
+    }
+    .schedule tbody :is(.talk-title, .advisor) { font-weight: 400; }
+    .schedule .advisor { color: var(--muted); font-size: 0.9rem; }
+    .schedule .schedule-break > * {
+      background: var(--tint);
+      padding-block: 5px;
+      font-size: 0.875rem;
+    }
+    .schedule .schedule-break td { color: var(--ink); font-weight: 600; }
+    .schedule tbody tr:hover { background: #f0f4f8; }
+
+    .talk-abstract {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 16px;
+    }
+    .talk-abstract:target { border-top-color: var(--gold); background: var(--tint); }
+    .talk-abstract h3 {
+      margin: 0 0 5px;
+      font-size: 1.125rem;
+      line-height: 1.3;
+    }
+    .abstract-meta {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+    .abstract-body {
+      margin: 8px 0 0;
+      max-width: 78ch;
+      line-height: 1.5;
+      overflow-wrap: break-word;
+    }
+    @media (min-width: 940px) {
+      body:not(:has(#retro:checked)) #abstracts {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px 32px;
+      }
+      #abstracts h2 { grid-column: 1 / -1; margin-bottom: 0; }
+      .talk-abstract { margin-top: 0; }
+      .talk-abstract:last-child:nth-of-type(odd) { grid-column: 1 / -1; }
+    }
+
+    .committee-grid, .photo-grid, .seminar-details {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
     }
     .info-card, .committee-card {
-      padding: 18px;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      background: var(--paper);
+      border-top: 1px solid var(--line);
+      padding: 10px 0;
     }
-    .info-card h3, .committee-card h3 {
-      margin: 0 0 8px;
-      font-size: 1.15rem;
-    }
-    .info-card p, .committee-card p { margin: 0; color: var(--muted); }
-    .schedule caption {
-      padding: 0 0 12px;
+    .info-card h3, .committee-card h3 { margin: 0 0 3px; font-size: 1.1rem; }
+    .info-card p, .committee-card p, .photo-card figcaption {
+      margin: 0;
       color: var(--muted);
-      text-align: left;
       font-size: 0.9rem;
-    }
-    .schedule td { overflow-wrap: anywhere; }
-    @media (min-width: 701px) {
-      .schedule .speaker {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        column-gap: 1rem;
-      }
-    }
-    .schedule .schedule-break > * {
-      background: var(--tint);
-      padding-block: 7px;
-    }
-    .photo-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
     }
     .photo-card { margin: 0; }
     .photo-card img {
       display: block;
       width: 100%;
-      height: 100%;
-      max-height: 420px;
-      border-radius: 4px;
+      height: auto;
+      aspect-ratio: 1.6;
+      margin-bottom: 4px;
       object-fit: cover;
     }
-    .photo-card figcaption {
-      margin-top: 7px;
-      color: var(--muted);
-      font-size: 0.82rem;
-    }
-    .talk-abstract {
-      margin-top: 2rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--line);
-      scroll-margin-top: 2rem;
-    }
-    .talk-abstract h3 {
-      margin: 0 0 0.75rem;
-      font-size: 1.125rem;
-      line-height: 1.4;
-    }
-    .talk-abstract .abstract-meta {
-      margin: 0 0 1rem;
-      font-size: 0.95em;
-      line-height: 1.65;
-    }
-    .talk-abstract .abstract-body {
-      max-width: 78ch;
+    #participants ul {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(146px, 100%), 1fr));
+      gap: 6px 12px;
       margin: 0;
-      line-height: 1.75;
-      overflow-wrap: break-word;
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+      font-size: 0.94rem;
+      list-style: none;
     }
-    @media (max-width: 700px) {
-      .info-grid, .committee-grid, .photo-grid { grid-template-columns: 1fr; }
-      .page-nav { gap: 8px 14px; }
+
+    @media (max-width: 939px) {
+      .page-nav { gap: 6px 14px; }
+      .page-nav a { font-size: 0.82rem; }
+      .seminar-details { grid-template-columns: 1fr; gap: 0; }
+      .info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    }
+    @media (max-width: 800px) {
+      .wrap { width: calc(100% - 32px); }
+      .hero { grid-template-columns: 1fr; padding-block: 16px; gap: 12px; }
+      body:not(:has(#retro:checked)) .event-summary { padding: 10px 14px; }
+      .schedule thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      .schedule, .schedule tbody { display: block; }
+      .schedule tbody { border-top: 2px solid var(--ink); }
+      .schedule tbody tr {
+        display: grid;
+        grid-template-columns: 6rem minmax(0, 1fr);
+        padding: 8px 0;
+        border-bottom: 1px solid var(--line);
+        row-gap: 2px;
+      }
+      .schedule tbody :is(td, th) {
+        width: auto;
+        border: 0;
+        padding: 0 5px;
+        overflow-wrap: anywhere;
+      }
+      .schedule tbody th { font-size: 0.84rem; }
+      .schedule td { grid-column: 2; }
+      .schedule .talk-title:empty { display: none; }
+      .schedule .advisor { font-size: 0.84rem; }
+      .schedule .advisor::before { content: "Advised by "; }
+      .schedule tbody .schedule-break { background: var(--tint); padding-block: 5px; }
+    }
+    @media (max-width: 600px) {
+      .page-nav { gap: 7px 14px; }
+      .page-nav .site-name { order: -2; }
+      .page-nav .egg { order: -1; }
+      .eyebrow { font-size: 0.71rem; }
+      .event-details { font-size: 0.85rem; }
+      .content-section { margin-top: 18px; }
+      .committee-grid, .info-grid { grid-template-columns: 1fr; gap: 0; }
+      .photo-grid { gap: 10px; }
+      .photo-card figcaption { font-size: 0.8rem; }
     }
   </style>
-  <link rel="stylesheet" href="retro.css?v=20261220-portraits-5">
+  <link rel="stylesheet" href="retro.css?v=20261220-schedule">
   <!-- Fall 2026 Easter egg references
     https://github.com/Lmendev/CartoonNetwork-2000-Clone
     https://codepen.io/Puika/pen/dyJKGL
@@ -157,12 +253,12 @@
   <header class="site-header">
     <nav class="wrap site-nav page-nav" aria-label="Seminar navigation">
       <a class="site-name" href="../"><span aria-hidden="true">←</span> MATH 490 Seminars</a>
-      <a href="#local-information">Local information</a>
-      <a href="#participants">Participants</a>
       <a href="#schedule">Schedule and speakers</a>
       <a href="#abstracts">Abstracts</a>
       <a href="#committees">Committees</a>
       <a href="#photos">Photos</a>
+      <a href="#local-information">Local information</a>
+      <a href="#participants">Participants</a>
       <label class="egg">
         <input type="checkbox" id="retro" aria-label="Easter egg: classic HTML view">
         <span class="enter">Easter egg</span>
@@ -243,14 +339,15 @@
         <p class="eyebrow">Boğaziçi University · Department of Mathematics</p>
         <h1>Fall 2026</h1>
         <p class="intro">MATH 490 Undergraduate Project Seminar</p>
+      </div>
+      <div class="event-summary">
         <p class="date-announcement">
           <strong>New date</strong>
           <time datetime="2026-12-24">Thursday, 24 December 2026</time>
         </p>
         <p class="event-details">
-          <span>Conference venue: TB130</span>
-          <span>Boğaziçi University · Istanbul, Türkiye</span>
           <span>10:00–15:50 · Istanbul time</span>
+          <span>TB130 · Boğaziçi University, Istanbul, Türkiye</span>
         </p>
       </div>
     </header>
@@ -284,131 +381,102 @@
       </a>
     </div>
 
-    <section class="content-section" id="local-information" aria-labelledby="local-information-heading">
-      <h2 id="local-information-heading">Local information</h2>
-      <div class="info-grid">
-        <article class="info-card">
-          <h3>Conference venue</h3>
-          <p>TB130, Boğaziçi University, Bebek, 34342 Istanbul, Türkiye.</p>
-        </article>
-        <article class="info-card">
-          <h3>Getting here</h3>
-          <p>Campus access and transport guidance will be added with the event details.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="content-section" id="participants" aria-labelledby="participants-heading">
-      <h2 id="participants-heading">Participants</h2>
-      <ul>
-        <li>Doruk Aydemir</li>
-        <li>Aysıla Cengiz</li>
-        <li>Erdağ Eryılmaz</li>
-        <li>Yiğithan Sağlam</li>
-        <li>İrem Güler</li>
-        <li>Göktuğ Parmaksız</li>
-        <li>Yağız Özkan</li>
-        <li>İhsan Eren Çiğdem</li>
-        <li>Aynur Yaren Koçak</li>
-        <li>Halimenur İhtibar</li>
-        <li>İpek Olçar</li>
-      </ul>
-    </section>
-
     <section class="content-section" id="schedule" aria-labelledby="schedule-heading">
-      <h2 id="schedule-heading">Schedule and speakers</h2>
-      <table class="schedule" id="speakers">
-        <caption>Thursday, 24 December 2026 · TB130 · Istanbul time</caption>
+      <div class="schedule-heading">
+        <h2 id="schedule-heading">Schedule and speakers</h2>
+        <p id="schedule-details">24 December 2026 · TB130 · Istanbul time</p>
+      </div>
+      <table class="schedule" id="speakers" aria-labelledby="schedule-heading" aria-describedby="schedule-details">
         <thead>
-          <tr><th scope="col">Time</th><th scope="col">Presenter and talk</th></tr>
+          <tr>
+            <th scope="col">Time</th>
+            <th scope="col">Presenter</th>
+            <th scope="col">Talk</th>
+            <th scope="col">Advisor</th>
+          </tr>
         </thead>
         <tbody>
           <tr>
             <th scope="row">10:00–10:25</th>
-            <td>
-              <div class="speaker">İrem Güler <span>Advised by Ümit Işlak</span></div>
-              <span><a href="#abstract-cover-times-random-walks">Cover Times of Random Walks</a></span>
-            </td>
+            <td class="speaker">İrem Güler</td>
+            <td class="talk-title"><a href="#abstract-cover-times-random-walks">Cover Times of Random Walks</a></td>
+            <td class="advisor">Ümit Işlak</td>
           </tr>
           <tr>
             <th scope="row">10:25–10:50</th>
-            <td>
-              <div class="speaker">Göktuğ Parmaksız <span>Advised by Ümit Işlak</span></div>
-              <span><a href="#abstract-random-perfect-graphs">Random Perfect Graphs</a></span>
-            </td>
+            <td class="speaker">Göktuğ Parmaksız</td>
+            <td class="talk-title"><a href="#abstract-random-perfect-graphs">Random Perfect Graphs</a></td>
+            <td class="advisor">Ümit Işlak</td>
           </tr>
           <tr class="schedule-break">
             <th scope="row">10:50–11:00</th>
-            <td>Break</td>
+            <td colspan="3">Break</td>
           </tr>
           <tr>
             <th scope="row">11:00–11:25</th>
-            <td><div class="speaker">Yağız Özkan <span>Advised by Ümit Işlak</span></div></td>
+            <td class="speaker">Yağız Özkan</td>
+            <td class="talk-title"></td>
+            <td class="advisor">Ümit Işlak</td>
           </tr>
           <tr>
             <th scope="row">11:25–11:50</th>
-            <td><div class="speaker">Erdağ Eryılmaz <span>Advised by Ümit Işlak</span></div></td>
+            <td class="speaker">Erdağ Eryılmaz</td>
+            <td class="talk-title"></td>
+            <td class="advisor">Ümit Işlak</td>
           </tr>
           <tr class="schedule-break">
             <th scope="row">11:50–12:00</th>
-            <td>Break</td>
+            <td colspan="3">Break</td>
           </tr>
           <tr>
             <th scope="row">12:00–12:25</th>
-            <td>
-              <div class="speaker">İhsan Eren Çiğdem <span>Advised by Kübra Benli</span></div>
-              <span><a href="#abstract-random-models-prime-gaps">Probabilistic Models for Large Prime Gaps</a></span>
-            </td>
+            <td class="speaker"><a href="https://www.linkedin.com/in/ipekolcar/">İpek Olçar</a></td>
+            <td class="talk-title"><a href="#abstract-density-morse-functions">Density of Morse Functions</a></td>
+            <td class="advisor">Ferit Öztürk</td>
           </tr>
           <tr>
             <th scope="row">12:25–12:50</th>
-            <td>
-              <div class="speaker">Aysıla Cengiz <span>Advised by Kübra Benli</span></div>
-              <span><a href="#abstract-gordons-strong-primes">Gordon's Strong Primes</a></span>
-            </td>
+            <td class="speaker">İhsan Eren Çiğdem</td>
+            <td class="talk-title"><a href="#abstract-random-models-prime-gaps">Probabilistic Models for Large Prime Gaps</a></td>
+            <td class="advisor">Kübra Benli</td>
           </tr>
           <tr>
             <th scope="row">12:50–13:15</th>
-            <td>
-              <div class="speaker">İpek Olçar <span>Advised by Ferit Öztürk</span></div>
-              <span><a href="#abstract-density-morse-functions">Density of Morse Functions</a></span>
-            </td>
+            <td class="speaker">Aysıla Cengiz</td>
+            <td class="talk-title"><a href="#abstract-gordons-strong-primes">Gordon's Strong Primes</a></td>
+            <td class="advisor">Kübra Benli</td>
           </tr>
           <tr class="schedule-break">
             <th scope="row">13:15–14:00</th>
-            <td>Lunch break</td>
+            <td colspan="3">Lunch break</td>
           </tr>
           <tr>
             <th scope="row">14:00–14:25</th>
-            <td>
-              <div class="speaker">Doruk Aydemir <span>Advised by Kazım İlhan İkeda</span></div>
-              <span><a href="#abstract-homotopy-type-theory">Homotopy Type Theory</a></span>
-            </td>
+            <td class="speaker">Doruk Aydemir</td>
+            <td class="talk-title"><a href="#abstract-homotopy-type-theory">Homotopy Type Theory</a></td>
+            <td class="advisor">Kazım İlhan İkeda</td>
           </tr>
           <tr>
             <th scope="row">14:25–14:50</th>
-            <td>
-              <div class="speaker">Halimenur İhtibar <span>Advised by Kazım İlhan İkeda</span></div>
-              <span><a href="#abstract-non-archimedean-banach-spaces">Structure and Reflexivity of Non-Archimedean Banach Spaces</a></span>
-            </td>
+            <td class="speaker">Halimenur İhtibar</td>
+            <td class="talk-title"><a href="#abstract-non-archimedean-banach-spaces">Structure and Reflexivity of Non-Archimedean Banach Spaces</a></td>
+            <td class="advisor">Kazım İlhan İkeda</td>
           </tr>
           <tr class="schedule-break">
             <th scope="row">14:50–15:00</th>
-            <td>Break</td>
+            <td colspan="3">Break</td>
           </tr>
           <tr>
             <th scope="row">15:00–15:25</th>
-            <td>
-              <div class="speaker">Yiğithan Sağlam <span>Advised by Özlem Beyarslan</span></div>
-              <span><a href="#abstract-perfect-matchings">Perfect Matchings in Random Graph Processes: Thresholds, Hitting Times and Local Obstructions</a></span>
-            </td>
+            <td class="speaker">Yiğithan Sağlam</td>
+            <td class="talk-title"><a href="#abstract-perfect-matchings">Perfect Matchings in Random Graph Processes: Thresholds, Hitting Times and Local Obstructions</a></td>
+            <td class="advisor">Özlem Beyarslan</td>
           </tr>
           <tr>
             <th scope="row">15:25–15:50</th>
-            <td>
-              <div class="speaker">Aynur Yaren Koçak <span>Advised by Özlem Beyarslan</span></div>
-              <span><a href="#abstract-linear-shadows">Linear Shadows of Finite p-Groups: Frattini Quotients, Generation and Automorphisms</a></span>
-            </td>
+            <td class="speaker">Aynur Yaren Koçak</td>
+            <td class="talk-title"><a href="#abstract-linear-shadows">Linear Shadows of Finite p-Groups: Frattini Quotients, Generation and Automorphisms</a></td>
+            <td class="advisor">Özlem Beyarslan</td>
           </tr>
         </tbody>
       </table>
@@ -416,54 +484,6 @@
 
     <section class="content-section" id="abstracts" aria-labelledby="abstracts-heading">
       <h2 id="abstracts-heading">Talk abstracts</h2>
-      <article class="talk-abstract" id="abstract-homotopy-type-theory" aria-labelledby="abstract-homotopy-type-theory-heading">
-        <h3 id="abstract-homotopy-type-theory-heading">Homotopy Type Theory</h3>
-        <p class="abstract-meta">
-          <strong>Presenter:</strong> <a href="https://www.linkedin.com/in/doruk-aydemir-41146b397/">Doruk Aydemir</a><br>
-          <strong>Advisor:</strong> <a href="https://math.bogazici.edu.tr/tr/personel/kazim-ilhan-ikeda/4275">Kazım İlhan İkeda</a>
-        </p>
-        <p class="abstract-body"><a href="https://en.wikipedia.org/wiki/Homotopy_type_theory">HoTT</a> is a formalism that can be used as a self-contained foundation for mathematics. It grew out of <a href="https://en.wikipedia.org/wiki/Lambda_calculus">lambda calculus</a> and provides a more natural setting for category theory and algebraic topology. Both mathematical structures and logical propositions are treated as types.</p>
-      </article>
-      <article class="talk-abstract" id="abstract-perfect-matchings" aria-labelledby="abstract-perfect-matchings-heading">
-        <h3 id="abstract-perfect-matchings-heading">Perfect Matchings in Random Graph Processes: Thresholds, Hitting Times and Local Obstructions</h3>
-        <p class="abstract-meta">
-          <strong>Presenter:</strong> <a href="https://www.linkedin.com/in/yi%C4%9Fithan-sa%C4%9Flam-a60800249/">Yiğithan Sağlam</a><br>
-          <strong>Advisor:</strong> <a href="https://math.bogazici.edu.tr/tr/personel/ozlem-beyarslan/810">Özlem Beyarslan</a>
-        </p>
-        <p class="abstract-body">This project investigates the emergence of perfect matchings in <a href="https://en.wikipedia.org/wiki/Random_graph">random graphs</a> through threshold phenomena and the random graph process. Particular attention is given to isolated vertices as local obstructions to the existence of perfect matchings. The central result is the <a href="https://en.wikipedia.org/wiki/Hitting_time">Hitting Time Theorem</a>, which states that, for an even number of vertices, the disappearance of the last isolated vertex coincides with the emergence of a perfect matching with high probability.</p>
-      </article>
-      <article class="talk-abstract" id="abstract-linear-shadows" aria-labelledby="abstract-linear-shadows-heading">
-        <h3 id="abstract-linear-shadows-heading">Linear Shadows of Finite p-Groups: Frattini Quotients, Generation and Automorphisms</h3>
-        <p class="abstract-meta">
-          <strong>Presenter:</strong> Aynur Yaren Koçak<br>
-          <strong>Advisor:</strong> <a href="https://math.bogazici.edu.tr/tr/personel/ozlem-beyarslan/810">Özlem Beyarslan</a>
-        </p>
-        <p class="abstract-body">Finite p-groups may have complicated nonabelian structures, yet their generating behavior can be understood through the <a href="https://en.wikipedia.org/wiki/Frattini_subgroup">Frattini quotient</a> <var>G/Φ(G)</var>, a vector space over <var>F<sub>p</sub></var>. While this quotient completely captures generation, it reveals only part of the automorphism structure. This distinction is examined through <a href="https://en.wikipedia.org/wiki/Hall_subgroup">P. Hall’s theorem</a> and the nonabelian <a href="https://en.wikipedia.org/wiki/Heisenberg_group">Heisenberg group</a> <var>H<sub>3</sub></var> of order 27.</p>
-      </article>
-      <article class="talk-abstract" id="abstract-non-archimedean-banach-spaces" aria-labelledby="abstract-non-archimedean-banach-spaces-heading">
-        <h3 id="abstract-non-archimedean-banach-spaces-heading">Structure and Reflexivity of Non-Archimedean Banach Spaces</h3>
-        <p class="abstract-meta">
-          <strong>Presenter:</strong> Halimenur İhtibar<br>
-          <strong>Advisor:</strong> <a href="https://math.bogazici.edu.tr/tr/personel/kazim-ilhan-ikeda/4275">Kazım İlhan İkeda</a>
-        </p>
-        <p class="abstract-body">This talk explores how the absolute value on the underlying scalar field influences the geometry and structure of Banach spaces. Starting with the ultrametric inequality, we examine some fundamental differences between classical and non-Archimedean functional analysis, particularly in the convergence of infinite series and the structure of continuous dual spaces. The sequence space c<sub>0</sub> serves as a central example connecting these ideas to the question of reflexivity. Finally, we discuss how spherical completeness and the <a href="https://en.wikipedia.org/wiki/Hahn%E2%80%93Banach_theorem">Hahn–Banach theorem</a> lead to a striking result: a Banach space over a spherically complete non-Archimedean field is reflexive if and only if it is finite-dimensional.</p>
-      </article>
-      <article class="talk-abstract" id="abstract-random-models-prime-gaps" aria-labelledby="abstract-random-models-prime-gaps-heading">
-        <h3 id="abstract-random-models-prime-gaps-heading">Probabilistic Models for Large Prime Gaps</h3>
-        <p class="abstract-meta">
-          <strong>Presenter:</strong> <a href="https://www.linkedin.com/in/ihsan-eren-cigdem/">İhsan Eren Çiğdem</a><br>
-          <strong>Advisor:</strong> <a href="https://kubrakbenli.wixsite.com/kubrabenli">Kübra Benli</a>
-        </p>
-        <p class="abstract-body">The primes look random enough that probabilistic models can help predict their large gaps. We study such models, starting with <a href="https://en.wikipedia.org/wiki/Cram%C3%A9r's_conjecture">Cramér's model</a>, Granville's refinement of it and Hawkins' random sieve, and discuss the drawbacks of each, in particular how they handle residue classes and prime k-tuples. We then analyze what the random model of Banks, Ford, and Tao brings, examine the largest gaps in all these models, and compare their predictions.</p>
-      </article>
-      <article class="talk-abstract" id="abstract-gordons-strong-primes" aria-labelledby="abstract-gordons-strong-primes-heading">
-        <h3 id="abstract-gordons-strong-primes-heading">Gordon's Strong Primes</h3>
-        <p class="abstract-meta">
-          <strong>Presenter:</strong> Aysıla Cengiz<br>
-          <strong>Advisor:</strong> <a href="https://kubrakbenli.wixsite.com/kubrabenli">Kübra Benli</a>
-        </p>
-        <p class="abstract-body">In this talk we introduce public-key cryptography through <a href="https://en.wikipedia.org/wiki/RSA_cryptosystem">RSA</a> and look at Gordon's 1984 paper, "<a href="https://link.springer.com/chapter/10.1007/3-540-39757-4_19">Strong Primes Are Easy to Find</a>." A prime <var>p</var> is strong when <var>p</var> − 1, <var>p</var> + 1 and <var>r</var> − 1 each have a large prime factor, where <var>r</var> is the large factor of <var>p</var> − 1. We show how each condition blocks an attack on RSA: Pollard's <var>p</var> − 1 method, Williams' <var>p</var> + 1 method and the cycling attack. We also show that Gordon's method makes these primes cheap to generate.</p>
-      </article>
       <article class="talk-abstract" id="abstract-cover-times-random-walks" aria-labelledby="abstract-cover-times-random-walks-heading">
         <h3 id="abstract-cover-times-random-walks-heading">Cover Times of Random Walks</h3>
         <p class="abstract-meta">
@@ -481,10 +501,58 @@
       <article class="talk-abstract" id="abstract-density-morse-functions" aria-labelledby="abstract-density-morse-functions-heading">
         <h3 id="abstract-density-morse-functions-heading">Density of Morse Functions</h3>
         <p class="abstract-meta">
-          <strong>Presenter:</strong> İpek Olçar<br>
+          <strong>Presenter:</strong> <a href="https://www.linkedin.com/in/ipekolcar/">İpek Olçar</a><br>
           <strong>Advisor:</strong> <a href="https://feritozturk.github.io/here/">Ferit Öztürk</a>
         </p>
         <p class="abstract-body">A <a href="https://en.wikipedia.org/wiki/Morse_theory#Fundamental_theorems">Morse function</a> is a smooth function whose critical points are all nondegenerate. We will show that for any smooth function <var>f</var> on a manifold <var>M</var> ⊂ ℝ<sup><var>N</var></sup> and for almost every <var>a</var> ∈ ℝ<sup><var>N</var></sup>, the perturbed function <var>f</var>(<var>x</var>) + <var>a</var> · <var>x</var> is Morse. Morse functions let us get topological conclusions from analytic information. As an application we will prove <a href="https://en.wikipedia.org/wiki/Reeb_sphere_theorem">Reeb's Theorem</a>: a compact <var>n</var>-dimensional manifold without boundary that has a Morse function with exactly two critical points is homeomorphic to a sphere S<sup><var>n</var></sup>.</p>
+      </article>
+      <article class="talk-abstract" id="abstract-random-models-prime-gaps" aria-labelledby="abstract-random-models-prime-gaps-heading">
+        <h3 id="abstract-random-models-prime-gaps-heading">Probabilistic Models for Large Prime Gaps</h3>
+        <p class="abstract-meta">
+          <strong>Presenter:</strong> <a href="https://www.linkedin.com/in/ihsan-eren-cigdem/">İhsan Eren Çiğdem</a><br>
+          <strong>Advisor:</strong> <a href="https://kubrakbenli.wixsite.com/kubrabenli">Kübra Benli</a>
+        </p>
+        <p class="abstract-body">The primes look random enough that probabilistic models can help predict their large gaps. We study such models, starting with <a href="https://en.wikipedia.org/wiki/Cram%C3%A9r's_conjecture">Cramér's model</a>, Granville's refinement of it and Hawkins' random sieve, and discuss the drawbacks of each, in particular how they handle residue classes and prime k-tuples. We then analyze what the random model of Banks, Ford, and Tao brings, examine the largest gaps in all these models, and compare their predictions.</p>
+      </article>
+      <article class="talk-abstract" id="abstract-gordons-strong-primes" aria-labelledby="abstract-gordons-strong-primes-heading">
+        <h3 id="abstract-gordons-strong-primes-heading">Gordon's Strong Primes</h3>
+        <p class="abstract-meta">
+          <strong>Presenter:</strong> Aysıla Cengiz<br>
+          <strong>Advisor:</strong> <a href="https://kubrakbenli.wixsite.com/kubrabenli">Kübra Benli</a>
+        </p>
+        <p class="abstract-body">In this talk we introduce public-key cryptography through <a href="https://en.wikipedia.org/wiki/RSA_cryptosystem">RSA</a> and look at Gordon's 1984 paper, "<a href="https://link.springer.com/chapter/10.1007/3-540-39757-4_19">Strong Primes Are Easy to Find</a>." A prime <var>p</var> is strong when <var>p</var> − 1, <var>p</var> + 1 and <var>r</var> − 1 each have a large prime factor, where <var>r</var> is the large factor of <var>p</var> − 1. We show how each condition blocks an attack on RSA: Pollard's <var>p</var> − 1 method, Williams' <var>p</var> + 1 method and the cycling attack. We also show that Gordon's method makes these primes cheap to generate.</p>
+      </article>
+      <article class="talk-abstract" id="abstract-homotopy-type-theory" aria-labelledby="abstract-homotopy-type-theory-heading">
+        <h3 id="abstract-homotopy-type-theory-heading">Homotopy Type Theory</h3>
+        <p class="abstract-meta">
+          <strong>Presenter:</strong> <a href="https://www.linkedin.com/in/doruk-aydemir-41146b397/">Doruk Aydemir</a><br>
+          <strong>Advisor:</strong> <a href="https://math.bogazici.edu.tr/tr/personel/kazim-ilhan-ikeda/4275">Kazım İlhan İkeda</a>
+        </p>
+        <p class="abstract-body"><a href="https://en.wikipedia.org/wiki/Homotopy_type_theory">HoTT</a> is a formalism that can be used as a self-contained foundation for mathematics. It grew out of <a href="https://en.wikipedia.org/wiki/Lambda_calculus">lambda calculus</a> and provides a more natural setting for category theory and algebraic topology. Both mathematical structures and logical propositions are treated as types.</p>
+      </article>
+      <article class="talk-abstract" id="abstract-non-archimedean-banach-spaces" aria-labelledby="abstract-non-archimedean-banach-spaces-heading">
+        <h3 id="abstract-non-archimedean-banach-spaces-heading">Structure and Reflexivity of Non-Archimedean Banach Spaces</h3>
+        <p class="abstract-meta">
+          <strong>Presenter:</strong> Halimenur İhtibar<br>
+          <strong>Advisor:</strong> <a href="https://math.bogazici.edu.tr/tr/personel/kazim-ilhan-ikeda/4275">Kazım İlhan İkeda</a>
+        </p>
+        <p class="abstract-body">This talk explores how the absolute value on the underlying scalar field influences the geometry and structure of Banach spaces. Starting with the ultrametric inequality, we examine some fundamental differences between classical and non-Archimedean functional analysis, particularly in the convergence of infinite series and the structure of continuous dual spaces. The sequence space c<sub>0</sub> serves as a central example connecting these ideas to the question of reflexivity. Finally, we discuss how spherical completeness and the <a href="https://en.wikipedia.org/wiki/Hahn%E2%80%93Banach_theorem">Hahn–Banach theorem</a> lead to a striking result: a Banach space over a spherically complete non-Archimedean field is reflexive if and only if it is finite-dimensional.</p>
+      </article>
+      <article class="talk-abstract" id="abstract-perfect-matchings" aria-labelledby="abstract-perfect-matchings-heading">
+        <h3 id="abstract-perfect-matchings-heading">Perfect Matchings in Random Graph Processes: Thresholds, Hitting Times and Local Obstructions</h3>
+        <p class="abstract-meta">
+          <strong>Presenter:</strong> <a href="https://www.linkedin.com/in/yi%C4%9Fithan-sa%C4%9Flam-a60800249/">Yiğithan Sağlam</a><br>
+          <strong>Advisor:</strong> <a href="https://math.bogazici.edu.tr/tr/personel/ozlem-beyarslan/810">Özlem Beyarslan</a>
+        </p>
+        <p class="abstract-body">This project investigates the emergence of perfect matchings in <a href="https://en.wikipedia.org/wiki/Random_graph">random graphs</a> through threshold phenomena and the random graph process. Particular attention is given to isolated vertices as local obstructions to the existence of perfect matchings. The central result is the <a href="https://en.wikipedia.org/wiki/Hitting_time">Hitting Time Theorem</a>, which states that, for an even number of vertices, the disappearance of the last isolated vertex coincides with the emergence of a perfect matching with high probability.</p>
+      </article>
+      <article class="talk-abstract" id="abstract-linear-shadows" aria-labelledby="abstract-linear-shadows-heading">
+        <h3 id="abstract-linear-shadows-heading">Linear Shadows of Finite p-Groups: Frattini Quotients, Generation and Automorphisms</h3>
+        <p class="abstract-meta">
+          <strong>Presenter:</strong> Aynur Yaren Koçak<br>
+          <strong>Advisor:</strong> <a href="https://math.bogazici.edu.tr/tr/personel/ozlem-beyarslan/810">Özlem Beyarslan</a>
+        </p>
+        <p class="abstract-body">Finite p-groups may have complicated nonabelian structures, yet their generating behavior can be understood through the <a href="https://en.wikipedia.org/wiki/Frattini_subgroup">Frattini quotient</a> <var>G/Φ(G)</var>, a vector space over <var>F<sub>p</sub></var>. While this quotient completely captures generation, it reveals only part of the automorphism structure. This distinction is examined through <a href="https://en.wikipedia.org/wiki/Hall_subgroup">P. Hall’s theorem</a> and the nonabelian <a href="https://en.wikipedia.org/wiki/Heisenberg_group">Heisenberg group</a> <var>H<sub>3</sub></var> of order 27.</p>
       </article>
     </section>
 
@@ -519,6 +587,39 @@
         </figure>
       </div>
     </section>
+
+    <div class="seminar-details">
+      <section class="content-section" id="local-information" aria-labelledby="local-information-heading">
+        <h2 id="local-information-heading">Local information</h2>
+        <div class="info-grid">
+          <article class="info-card">
+            <h3>Conference venue</h3>
+            <p>TB130, Boğaziçi University, Bebek, 34342 Istanbul, Türkiye.</p>
+          </article>
+          <article class="info-card">
+            <h3>Getting here</h3>
+            <p>Campus access and transport guidance will be added with the event details.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-section" id="participants" aria-labelledby="participants-heading">
+        <h2 id="participants-heading">Participants</h2>
+        <ul>
+          <li>Doruk Aydemir</li>
+          <li>Aysıla Cengiz</li>
+          <li>Erdağ Eryılmaz</li>
+          <li>Yiğithan Sağlam</li>
+          <li>İrem Güler</li>
+          <li>Göktuğ Parmaksız</li>
+          <li>Yağız Özkan</li>
+          <li>İhsan Eren Çiğdem</li>
+          <li>Aynur Yaren Koçak</li>
+          <li>Halimenur İhtibar</li>
+          <li><a href="https://www.linkedin.com/in/ipekolcar/">İpek Olçar</a></li>
+        </ul>
+      </section>
+    </div>
     <footer class="signature" lang="tr">imza:<span>cahit</span> <span>erdem</span> <span>anıl</span></footer>
   </main>
   <section class="knot-demo" aria-labelledby="knot-title">
