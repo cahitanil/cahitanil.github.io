@@ -43,7 +43,6 @@
     .page-nav a { font-size: 0.875rem; }
     .page-nav a:hover { text-decoration: underline; }
     .hero {
-      position: relative;
       grid-template-columns: 1fr auto;
       gap: 16px;
       padding-block: 22px;
@@ -70,17 +69,12 @@
         width: min(340px, 40vw);
       }
     }
-    @media (1120px <= width < 1600px) {
-      body:not(:has(#retro:checked)) .hero-with-imbm { grid-template-columns: 1fr auto 23%; }
-      body:not(:has(#retro:checked)) .imbm-feature { grid-area: auto; width: 100%; }
-    }
-    @media (min-width: 1600px) {
-      body:not(:has(#retro:checked)) .imbm-feature {
-        position: absolute;
-        top: 22px;
-        right: calc((1160px - 100vw) / 2 + 24px);
-        width: min(340px, calc((100vw - 1160px) / 2 - 48px));
+    @media (min-width: 1120px) {
+      body:not(:has(#retro:checked)) .hero-with-imbm {
+        grid-template-columns: 1fr auto var(--photo-width, 23%);
+        column-gap: var(--photo-gap, 16px);
       }
+      body:not(:has(#retro:checked)) .imbm-feature { grid-area: auto; width: 100%; }
     }
     body:has(#retro:checked) .imbm-feature figcaption {
       color: var(--ink);
@@ -207,6 +201,23 @@
       aspect-ratio: 1.6;
       margin-bottom: 4px;
       object-fit: cover;
+    }
+    @media screen and (min-width: 1200px) {
+      body:not(:has(#retro:checked)) {
+        --photo-width: min(21vw, 340px);
+        --photo-gap: 24px;
+        .wrap { width: min(1524px, calc(100% - 48px)); }
+        main {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) var(--photo-width);
+          column-gap: var(--photo-gap);
+        }
+        main > * { grid-column: 1 / -1; }
+        #schedule { grid-area: 2 / 1; }
+        #photos { grid-area: 2 / 2; }
+        .photo-grid { grid-template-columns: 1fr; }
+        .photo-card img { aspect-ratio: auto; }
+      }
     }
     #participants ul {
       display: grid;
