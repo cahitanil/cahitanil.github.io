@@ -43,9 +43,49 @@
     .page-nav a { font-size: 0.875rem; }
     .page-nav a:hover { text-decoration: underline; }
     .hero {
+      position: relative;
       grid-template-columns: 1fr auto;
       gap: 16px;
       padding-block: 22px;
+    }
+    .imbm-feature {
+      justify-self: center;
+      width: min(340px, 100%);
+      margin: 0;
+    }
+    .imbm-feature > a, .imbm-feature img { display: block; }
+    .imbm-feature img { width: 100%; height: auto; }
+    .imbm-feature figcaption {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.8rem;
+      line-height: 1.55;
+      text-wrap: balance;
+    }
+    .imbm-feature figcaption a { white-space: nowrap; }
+    @media (min-width: 601px) {
+      .hero-with-imbm .imbm-feature {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        width: min(340px, 40vw);
+      }
+    }
+    @media (1120px <= width < 1600px) {
+      body:not(:has(#retro:checked)) .hero-with-imbm { grid-template-columns: 1fr auto 23%; }
+      body:not(:has(#retro:checked)) .imbm-feature { grid-area: auto; width: 100%; }
+    }
+    @media (min-width: 1600px) {
+      body:not(:has(#retro:checked)) .imbm-feature {
+        position: absolute;
+        top: 22px;
+        right: calc((1160px - 100vw) / 2 + 24px);
+        width: min(340px, calc((100vw - 1160px) / 2 - 48px));
+      }
+    }
+    body:has(#retro:checked) .imbm-feature figcaption {
+      color: var(--ink);
+      background: var(--paper);
+      padding: 4px;
     }
     .eyebrow { margin-bottom: 6px; }
     h1 { font-size: clamp(2.6rem, 4.5vw, 3.8rem); }
@@ -334,7 +374,7 @@
     </div>
   </aside>
   <main class="wrap">
-    <header class="hero">
+    <header class="hero hero-with-imbm">
       <div>
         <p class="eyebrow">Boğaziçi University · Department of Mathematics</p>
         <h1>Fall 2026</h1>
@@ -350,6 +390,14 @@
           <span>TB130 · Boğaziçi University, Istanbul, Türkiye</span>
         </p>
       </div>
+      <figure class="imbm-feature" lang="tr">
+        <a href="https://www.matematikdunyasi.org/2022/03/imbm/" aria-label="IMBM hakkında — Matematik Dünyası">
+          <img id="imbmbogaz-photo" src="../spring-2026/imbmbogaz-340.avif"
+               srcset="../spring-2026/imbmbogaz-340.avif 340w, ../spring-2026/imbmbogaz-680.avif 680w"
+               sizes="auto, 340px" loading="lazy" width="1024" height="575" alt="IMBM balkonundan Boğaz manzarası." decoding="async">
+        </a>
+        <figcaption><em>IMBM balkonundan boğaz. credit: <a href="http://www.fen.bilkent.edu.tr/~yalcine/">Ergün Yalçın</a> (<a href="https://www.matematikdunyasi.org/2022/03/imbm/">IMBM hakkında</a>)</em></figcaption>
+      </figure>
     </header>
 
     <div class="professor-stickers" aria-label="16-bit pixel-art faculty portraits">
@@ -430,7 +478,7 @@
           </tr>
           <tr>
             <th scope="row">12:00–12:25</th>
-            <td class="speaker"><a href="https://www.linkedin.com/in/ipekolcar/">İpek Olçar</a></td>
+            <td class="speaker">İpek Olçar</td>
             <td class="talk-title"><a href="#abstract-density-morse-functions">Density of Morse Functions</a></td>
             <td class="advisor">Ferit Öztürk</td>
           </tr>
@@ -616,7 +664,7 @@
           <li>İhsan Eren Çiğdem</li>
           <li>Aynur Yaren Koçak</li>
           <li>Halimenur İhtibar</li>
-          <li><a href="https://www.linkedin.com/in/ipekolcar/">İpek Olçar</a></li>
+          <li>İpek Olçar</li>
         </ul>
       </section>
     </div>
