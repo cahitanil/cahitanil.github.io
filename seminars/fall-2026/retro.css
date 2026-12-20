@@ -411,6 +411,10 @@ body:has(#retro:checked) .knot-demo {
   body:has(#retro:checked) .knot-layout { grid-template-columns: 1fr; }
 }
 @media (max-width: 1039px), (hover: none) and (pointer: coarse) {
+  body:has(#retro:checked) { display: flex; flex-direction: column; }
+  body:has(#retro:checked) > main { order: 1; }
+  body:has(#retro:checked) > .knot-demo { order: 2; }
+  body:has(#retro:checked) > .radio { order: 3; }
   body:has(#retro:checked)::before,
   body:has(#retro:checked)::after { display: none; }
   body:has(#retro:checked) .radio {
@@ -438,6 +442,9 @@ body:has(#retro:checked) .knot-demo {
     right: calc(-1 * var(--sticker-width) - 8px);
     background: var(--right) center / contain no-repeat;
   }
+}
+@media (max-width: 700px) {
+  body:has(#retro:checked) .radio { --sticker-width: clamp(24px, 8vw, 56px); }
 }
 @media (min-width: 1040px) and (hover: none) and (pointer: coarse) {
   body:has(#retro:checked) .radio::before,
