@@ -536,7 +536,7 @@ body:has(#retro:checked) .radio { display:block }
 .radio footer {text-align:center;margin-top:4px}
 body:has(#retro:checked) .radio a {color:#fff}
 .radio :focus-visible {outline:2px solid orange;outline-offset:-2px}
-@media(min-width:1270px) and (min-height:660px){
+@media(min-width:1040px) and (min-height:660px){
   .radio {position:fixed;top:0;right:calc(25% - 200px);transform:translateX(50%);width:min(50vw - 414px,290px)}
 
 }
@@ -606,6 +606,26 @@ body:has(#retro:checked) #grip a:hover {color:var(--gold-bar)}
     --space:clamp(410px,calc(100vh - 270px),488px);
     top:calc(50% + var(--space) / 2);
     width:min((100vh - var(--space) - 20px) / 3.25,210px);
+  }
+}
+
+@media (min-width: 1040px) and (max-width: 1269px) {
+  body:has(#retro:checked) {
+    display: flex;
+    flex-direction: column;
+  }
+  body:has(#retro:checked) > main { order: 1; }
+  body:has(#retro:checked) > .knot-demo { order: 2; }
+  body:has(#retro:checked) > .radio {
+    order: 3;
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    transform: none;
+    width: min(calc(100% - 72px), 290px);
+    margin: 12px auto;
   }
 }
 
