@@ -19,7 +19,7 @@
       }
     })();
   </script>
-  <meta name="description" content="Fall 2026 MATH 490 Undergraduate Project Seminar at Boğaziçi University: venue information, participants, schedule, abstracts, speakers, and organizing committees.">
+  <meta name="description" content="Schedule, speakers and abstracts for the Fall 2026 MATH 490 Undergraduate Project Seminar at Boğaziçi University on 24 December, 10:00–15:50 in TB130.">
   <title>Fall 2026 · MATH 490 Undergraduate Project Seminars</title>
   <link rel="canonical" href="https://cahitanil.github.io/seminars/fall-2026/">
   <link rel="icon" href="/images/ribbon-logo.svg" type="image/svg+xml">
@@ -70,12 +70,25 @@
       font-size: 1.15rem;
     }
     .info-card p, .committee-card p { margin: 0; color: var(--muted); }
-    .status-note {
-      padding: 16px 18px;
-      border-left: 3px solid var(--gold);
-      background: var(--tint);
+    .schedule caption {
+      padding: 0 0 12px;
+      color: var(--muted);
+      text-align: left;
+      font-size: 0.9rem;
     }
-    .status-note p { margin: 0; }
+    .schedule td { overflow-wrap: anywhere; }
+    @media (min-width: 701px) {
+      .schedule .speaker {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        column-gap: 1rem;
+      }
+    }
+    .schedule .schedule-break > * {
+      background: var(--tint);
+      padding-block: 7px;
+    }
     .photo-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -146,9 +159,8 @@
       <a class="site-name" href="../"><span aria-hidden="true">←</span> MATH 490 Seminars</a>
       <a href="#local-information">Local information</a>
       <a href="#participants">Participants</a>
-      <a href="#schedule">Schedule</a>
+      <a href="#schedule">Schedule and speakers</a>
       <a href="#abstracts">Abstracts</a>
-      <a href="#speakers">Speakers</a>
       <a href="#committees">Committees</a>
       <a href="#photos">Photos</a>
       <label class="egg">
@@ -238,7 +250,7 @@
         <p class="event-details">
           <span>Conference venue: TB130</span>
           <span>Boğaziçi University · Istanbul, Türkiye</span>
-          <span>Program: to be announced</span>
+          <span>10:00–15:50 · Istanbul time</span>
         </p>
       </div>
     </header>
@@ -303,15 +315,99 @@
     </section>
 
     <section class="content-section" id="schedule" aria-labelledby="schedule-heading">
-      <h2 id="schedule-heading">Schedule</h2>
-      <table class="schedule" aria-labelledby="schedule-heading">
+      <h2 id="schedule-heading">Schedule and speakers</h2>
+      <table class="schedule" id="speakers">
+        <caption>Thursday, 24 December 2026 · TB130 · Istanbul time</caption>
         <thead>
-          <tr><th scope="col">Time</th><th scope="col">Session</th></tr>
+          <tr><th scope="col">Time</th><th scope="col">Presenter and talk</th></tr>
         </thead>
         <tbody>
           <tr>
-            <th scope="row">To be announced</th>
-            <td>The event schedule will be published when finalized.</td>
+            <th scope="row">10:00–10:25</th>
+            <td>
+              <div class="speaker">Doruk Aydemir <span>Advised by Kazım İlhan İkeda</span></div>
+              <span><a href="#abstract-homotopy-type-theory">Homotopy Type Theory</a></span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">10:25–10:50</th>
+            <td>
+              <div class="speaker">Halimenur İhtibar <span>Advised by Kazım İlhan İkeda</span></div>
+              <span><a href="#abstract-non-archimedean-banach-spaces">Structure and Reflexivity of Non-Archimedean Banach Spaces</a></span>
+            </td>
+          </tr>
+          <tr class="schedule-break">
+            <th scope="row">10:50–11:00</th>
+            <td>Break</td>
+          </tr>
+          <tr>
+            <th scope="row">11:00–11:25</th>
+            <td>
+              <div class="speaker">Yiğithan Sağlam <span>Advised by Özlem Beyarslan</span></div>
+              <span><a href="#abstract-perfect-matchings">Perfect Matchings in Random Graph Processes: Thresholds, Hitting Times and Local Obstructions</a></span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">11:25–11:50</th>
+            <td>
+              <div class="speaker">Aynur Yaren Koçak <span>Advised by Özlem Beyarslan</span></div>
+              <span><a href="#abstract-linear-shadows">Linear Shadows of Finite p-Groups: Frattini Quotients, Generation and Automorphisms</a></span>
+            </td>
+          </tr>
+          <tr class="schedule-break">
+            <th scope="row">11:50–12:00</th>
+            <td>Break</td>
+          </tr>
+          <tr class="schedule-break">
+            <th scope="row">12:00–13:00</th>
+            <td>Lunch break</td>
+          </tr>
+          <tr>
+            <th scope="row">13:00–13:25</th>
+            <td>
+              <div class="speaker">İhsan Eren Çiğdem <span>Advised by Kübra Benli</span></div>
+              <span><a href="#abstract-random-models-prime-gaps">Probabilistic Models for Large Prime Gaps</a></span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">13:25–13:50</th>
+            <td>
+              <div class="speaker">Aysıla Cengiz <span>Advised by Kübra Benli</span></div>
+              <span><a href="#abstract-gordons-strong-primes">Gordon's Strong Primes</a></span>
+            </td>
+          </tr>
+          <tr class="schedule-break">
+            <th scope="row">13:50–14:00</th>
+            <td>Break</td>
+          </tr>
+          <tr>
+            <th scope="row">14:00–14:25</th>
+            <td>
+              <div class="speaker">İrem Güler <span>Advised by Ümit Işlak</span></div>
+              <span><a href="#abstract-cover-times-random-walks">Cover Times of Random Walks</a></span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">14:25–14:50</th>
+            <td>
+              <div class="speaker">Göktuğ Parmaksız <span>Advised by Ümit Işlak</span></div>
+              <span><a href="#abstract-random-perfect-graphs">Random Perfect Graphs</a></span>
+            </td>
+          </tr>
+          <tr class="schedule-break">
+            <th scope="row">14:50–15:00</th>
+            <td>Break</td>
+          </tr>
+          <tr>
+            <th scope="row">15:00–15:25</th>
+            <td>
+              <div class="speaker">İpek Olçar <span>Advised by Ferit Öztürk</span></div>
+              <span><a href="#abstract-density-morse-functions">Density of Morse Functions</a></span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">15:25–15:50</th>
+            <td><div class="speaker">Erdağ Eryılmaz</div></td>
           </tr>
         </tbody>
       </table>
@@ -389,13 +485,6 @@
         </p>
         <p class="abstract-body">A <a href="https://en.wikipedia.org/wiki/Morse_theory#Fundamental_theorems">Morse function</a> is a smooth function whose critical points are all nondegenerate. We will show that for any smooth function <var>f</var> on a manifold <var>M</var> ⊂ ℝ<sup><var>N</var></sup> and for almost every <var>a</var> ∈ ℝ<sup><var>N</var></sup>, the perturbed function <var>f</var>(<var>x</var>) + <var>a</var> · <var>x</var> is Morse. Morse functions let us get topological conclusions from analytic information. As an application we will prove <a href="https://en.wikipedia.org/wiki/Reeb_sphere_theorem">Reeb's Theorem</a>: a compact <var>n</var>-dimensional manifold without boundary that has a Morse function with exactly two critical points is homeomorphic to a sphere S<sup><var>n</var></sup>.</p>
       </article>
-    </section>
-
-    <section class="content-section" id="speakers" aria-labelledby="speakers-heading">
-      <h2 id="speakers-heading">Speakers</h2>
-      <div class="status-note">
-        <p>Additional presenter and speaker information will be announced with the schedule.</p>
-      </div>
     </section>
 
     <section class="content-section" id="committees" aria-labelledby="committees-heading">
