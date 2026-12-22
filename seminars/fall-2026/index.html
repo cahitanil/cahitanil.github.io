@@ -201,6 +201,7 @@
       line-height: 1.5;
       overflow-wrap: break-word;
     }
+    .abstract-meta a { text-decoration: none; }
     @media (min-width: 940px) {
       body:not(:has(#retro:checked)) #abstracts {
         display: grid;
@@ -210,6 +211,7 @@
       #abstracts h2 { grid-column: 1 / -1; margin-bottom: 0; }
       .talk-abstract { margin-top: 0; }
       .talk-abstract:last-child:nth-of-type(odd) { grid-column: 1 / -1; }
+      #participants { grid-column: 1 / -1; }
     }
 
     .committee-grid, .photo-grid, .seminar-details {
@@ -236,6 +238,29 @@
       margin-bottom: 4px;
       object-fit: cover;
     }
+    #scientific-committee {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 18px;
+      margin-top: 16px;
+      padding-block: 8px;
+      border-block: 1px solid var(--line);
+    }
+    #scientific-committee h2 {
+      margin: 0;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+    }
+    #scientific-committee ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 20px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    #scientific-committee a { text-decoration: none; }
     @media screen and (min-width: 1200px) {
       body:not(:has(#retro:checked)) {
         --photo-width: min(21vw, 340px);
@@ -397,22 +422,56 @@
     <div class="deck" id="songs">
       <div class="rail">MATHAMP PLAYLIST</div>
       <div class="queue">
-      <button data-video="Qp90IInq2zo"><span>1. Pablo · Khronos Beats</span><time>3:26</time></button>
-      <button data-video="-pvROkrmD4A"><span>2. Who Shot Ya?</span><time>5:11</time></button>
-      <button data-video="4x6ocwz9LZI"><span>3. Hungry</span><time>3:13</time></button>
-      <button data-video="SZwXr1wbW3Y"><span>4. Knowledge</span><time>3:14</time></button>
-      <button data-video="KTQ84xb9tfo"><span>5. Remember 93</span><time>3:41</time></button>
-      <button data-video="o2OOY-GXUDU"><span>6. Psycho</span><time>3:11</time></button>
-      <button data-video="JxzugZwfH4M"><span>7. El Patron</span><time>3:05</time></button>
-      <button data-video="ud7BXdOEhy4"><span>8. B.I.G × 2Pac Type Beat</span><time>2:22</time></button>
-      <button data-video="d55jMke4reA"><span>9. 80s Baby</span><time>3:40</time></button>
-      <button data-video="kluOSiDmYeA"><span>10. Crooklyn</span><time>4:53</time></button>
-      <button data-video="6hdQyYRM4mw"><span>11. Mundi</span><time>2:31</time></button>
-      <button data-video="nZot7aviM7I"><span>12. Mic Check</span><time>3:33</time></button>
-      <button data-video="XhCFeGZ5Qqk"><span>13. Jadakiss · Why</span><time>4:01</time></button>
-      <button data-video="0JiQPoxkKRE"><span>14. Path Of Glory</span><time>5:05</time></button>
+      <button data-video="i15dgTJFV04"><span>1. Rondò Veneziano - Odissea Veneziana</span><time>2:36</time></button>
+      <button data-video="FjL5hyYe2mE"><span>2. Rondo Veneziano - La Serenissima (LIVE) 2010</span><time>5:07</time></button>
+      <button data-video="MiV7oQjJGno"><span>3. RONDO' VENEZIANO - Rondò Veneziano</span><time>3:30</time></button>
+      <button data-video="2O8y7Xe6hb8"><span>4. Rondo Veneziano - Rondo Veneziano 1982</span><time>2:31</time></button>
+      <button data-video="4q8W_spc_Nc"><span>5. Rondò veneziano - Magica melodia</span><time>3:27</time></button>
+      <button data-video="-RQLaW5IlcU"><span>6. Rondò Veneziano - La serenissima</span><time>4:33</time></button>
+      <button data-video="aLfq88NUsLM"><span>7. Rondò Veneziano - Scaramucce</span><time>2:41</time></button>
+      <button data-video="GSHhyT4EdaA"><span>8. Rondo' Veneziano - Arabesque</span><time>3:05</time></button>
+      <button data-video="JjwYxAgpBO4"><span>9. RONDO VENEZIANO - ARABESCO - Carnaval de Venecia</span><time>3:34</time></button>
+      <button data-video="CJoDbD9HAqU"><span>10. Rondo veneziano - Interludio</span><time>3:45</time></button>
+      <button data-video="yzTuGLbPDpk"><span>11. Rondo' Veneziano - Venti D'Oriente</span><time>3:02</time></button>
+      <button data-video="-bC9N7GXGis"><span>12. Rondo Veneziano - Notturno Veneziano</span><time>2:32</time></button>
+      <button data-video="8inAwfL3Wsg"><span>13. Rondo Veneziano - Corso Delle Gondole</span><time>2:27</time></button>
+      <button data-video="bsOQiobuHcY"><span>14. 1980 Rondo' Veneziano - Giochi D'Acqua</span><time>3:46</time></button>
+      <button data-video="W6UaOcKMUjY"><span>15. Rondo Veneziano - Armonie</span><time>2:43</time></button>
+      <button data-video="HRStDlvKeYc"><span>16. Rondo Veneziano - Seduzione (Poesia di Venezia)</span><time>2:41</time></button>
+      <button data-video="W3zfqJRbCXM"><span>17. Rondo Veneziano - Ponte Dei Sospiri</span><time>4:16</time></button>
+      <button data-video="hmsXUr86Gpw"><span>18. Rondò Veneziano - Vergine-Terra</span><time>3:47</time></button>
+      <button data-video="11k5_8HSy68"><span>19. Rondò Veneziano interpreta Vivaldi</span><time>6:52</time></button>
+      <button data-video="sTj4L4BzNUk"><span>20. Rondò Veneziano - Nostalgia di Venezia - 1985</span><time>2:30</time></button>
+      <button data-video="EqueK9QOUYY"><span>21. RONDO' VENEZIANO - Rialto</span><time>3:02</time></button>
+      <button data-video="lwtMHpAihYI"><span>22. RONDO' VENEZIANO - Allegro Veneziano</span><time>3:12</time></button>
+      <button data-video="tyBBIrULt8A"><span>23. Rondò Veneziano - Sinfonia Per Un Addio HD</span><time>5:39</time></button>
+      <button data-video="rvyEPeHOvx0"><span>24. RONDO VENEZIANO - Carnevale di Venezia - Serenissima</span><time>4:48</time></button>
+      <button data-video="N-SpHX8u2q8"><span>25. Rondò Veneziano - Magica Melodia</span><time>3:28</time></button>
+      <button data-video="DMj3gJGbC_k"><span>26. Rondo Veneziano - Festa Celtica</span><time>3:26</time></button>
+      <button data-video="Ts3TZ93PpgA"><span>27. Rondo Veneziano - Misteriosa Venezia</span><time>3:10</time></button>
+      <button data-video="ekTUDVs3QoM"><span>28. Rondo Veneziano - Romantica Venezia</span><time>8:26</time></button>
+      <button data-video="w8yUEQHbFVM"><span>29. The Great Selection Of Rondò Veneziano</span><time>62:26</time></button>
+      <button data-video="2r1jitH4VTg"><span>30. Frutto della nostra terra</span><time>2:48</time></button>
+      <button data-video="FtvdiTJpHkg"><span>31. Notturno di venezia</span><time>3:43</time></button>
+      <button data-video="qxZmWbKSxac"><span>32. Rondo Veneziano - La Serenissima</span><time>0:53</time></button>
+      <button data-video="eM2qqfcvjgk"><span>33. Poesia Di Venezia</span><time>3:56</time></button>
+      <button data-video="2nmTLBzlEWc"><span>34. Prestige (1991)</span><time>3:23</time></button>
+      <button data-video="BGCjDrNwSf4"><span>35. Rondò Veneziano - Gioco Finale</span><time>1:48</time></button>
+      <button data-video="aGQwVmNxFLo"><span>36. Interludio</span><time>3:50</time></button>
+      <button data-video="oH6UoMj4PzE"><span>37. Casanova</span><time>3:10</time></button>
+      <button data-video="_cQ3Jy2X9Zo"><span>38. Rondò Veneziano - La Serenissima - Live 2010</span><time>4:20</time></button>
+      <button data-video="ilzIkmN6XuM"><span>39. Magica melodia (1991)</span><time>3:24</time></button>
+      <button data-video="NcABNPiYjXM"><span>40. Maschere Veneziane</span><time>3:26</time></button>
+      <button data-video="PDFsbWvXXYA"><span>41. Carme veneziano (1990)</span><time>3:13</time></button>
+      <button data-video="gsYfMW0wLQQ"><span>42. Grazie (A Tribute To Rondo Veneziano)</span><time>3:16</time></button>
+      <button data-video="NouT7gAzb1E"><span>43. Donna Lucrezia</span><time>3:00</time></button>
+      <button data-video="7uvvLnBgGUs"><span>44. Cattedrali (1990)</span><time>4:24</time></button>
+      <button data-video="y7u1ht1V0nE"><span>45. Rondò Veneziano - Concerto Mistico</span><time>4:43</time></button>
+      <button data-video="m6OfQHtT7v0"><span>46. Sinfonia per un Addio</span><time>6:06</time></button>
+      <button data-video="IELilZAXA94"><span>47. Rondo Veneziano Fantasia</span><time>5:37</time></button>
+      <button data-video="ifiNZbK-KvU"><span>48. Zakk Wylde - The Day That Heaven Had Gone Away</span><time>4:38</time></button>
       </div>
-      <footer><a href="https://www.youtube.com/playlist?list=PLC71r9WZ9FuvZieOgH9VGh1deP4HTsaDD" target="_blank" rel="noopener">East Coast Instrumentals ↗</a> · 14</footer>
+      <footer><a href="https://www.youtube.com/playlist?list=PLCuXfTU0kA0GwxXj5e1pxNxhQxyqrZV5f" target="_blank" rel="noopener">Rondo Veneziano Playlist ↗</a> · 48</footer>
     </div>
   </aside>
   <main class="wrap">
@@ -669,6 +728,17 @@
       </article>
     </section>
 
+    <section class="content-section" id="scientific-committee" aria-labelledby="scientific-committee-heading">
+      <h2 id="scientific-committee-heading">Scientific Committee</h2>
+      <ul>
+        <li><a href="https://sites.google.com/view/uislak">Ümit Işlak</a></li>
+        <li><a href="https://feritozturk.github.io/here/">Ferit Öztürk</a></li>
+        <li><a href="https://kubrakbenli.wixsite.com/kubrabenli">Kübra Benli</a></li>
+        <li><a href="https://math.bogazici.edu.tr/tr/personel/kazim-ilhan-ikeda/4275">Kazım İlhan İkeda</a></li>
+        <li><a href="https://math.bogazici.edu.tr/tr/personel/ozlem-beyarslan/810">Özlem Beyarslan</a></li>
+      </ul>
+    </section>
+
     <section class="content-section" id="committees" aria-labelledby="committees-heading">
       <h2 id="committees-heading">Organizing committees</h2>
       <div class="committee-grid">
@@ -702,21 +772,9 @@
     </section>
 
     <div class="seminar-details">
-      <section class="content-section" id="local-information" aria-labelledby="local-information-heading">
-        <h2 id="local-information-heading">Local information</h2>
-        <div class="info-grid">
-          <article class="info-card">
-            <p>TB130, Boğaziçi University, Bebek, 34342 Istanbul, Türkiye.</p>
-          </article>
-          <article class="info-card">
-            <h3>Getting here</h3>
-            <p>You can view the photos.</p>
-          </article>
-        </div>
-      </section>
-
       <section class="content-section" id="participants" aria-labelledby="participants-heading">
         <h2 id="participants-heading">Participants</h2>
+        <p><a href="https://forms.gle/HTie5N16KhSUkvn59" target="_blank" rel="noopener">Add yourself to the participant list</a></p>
         <ul>
           <li>Doruk Aydemir</li>
           <li>Aysıla Cengiz</li>
@@ -729,9 +787,30 @@
           <li>Aynur Yaren Koçak</li>
           <li>Halimenur İhtibar</li>
           <li>İpek Olçar</li>
+          <li>Ümit Işlak</li>
+          <li>Ferit Öztürk</li>
+          <li>Kübra Benli</li>
+          <li>Kazım İlhan İkeda</li>
+          <li>Özlem Beyarslan</li>
+          <li>Cahit Erdem Anıl</li>
+          <li>Muhammed Erkan</li>
+          <li>Kevser Biçer</li>
+          <li>Tatiana Larina</li>
         </ul>
       </section>
     </div>
+    <section class="content-section" id="local-information" aria-labelledby="local-information-heading">
+      <h2 id="local-information-heading">Local information</h2>
+      <div class="info-grid">
+        <article class="info-card">
+          <p>TB130, Boğaziçi University, Bebek, 34342 Istanbul, Türkiye.</p>
+        </article>
+        <article class="info-card">
+          <h3>Getting here</h3>
+          <p>You can view the photos.</p>
+        </article>
+      </div>
+    </section>
     <footer class="signature" lang="tr">imza:<span>cahit</span> <span>erdem</span> <span>anıl</span></footer>
   </main>
   <section class="knot-demo" aria-labelledby="knot-title">
