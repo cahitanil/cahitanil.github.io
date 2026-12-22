@@ -9,7 +9,7 @@
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy"
         content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none';
-                 script-src 'self' 'sha256-Xu2bJpHiZ0oEBMVCZ64Ntg4NYB8urInxBPVpkLSUjGk='; connect-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline';
+                 script-src 'self' https://script.google.com https://script.googleusercontent.com 'sha256-Xu2bJpHiZ0oEBMVCZ64Ntg4NYB8urInxBPVpkLSUjGk='; connect-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline';
                  require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>
@@ -294,6 +294,11 @@
       border-top: 1px solid var(--line);
       font-size: 0.94rem;
       list-style: none;
+    }
+    .participant-sync-status {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.8rem;
     }
 
     @media (max-width: 939px) {
@@ -782,6 +787,7 @@
       <section class="content-section" id="participants" aria-labelledby="participants-heading">
         <h2 id="participants-heading">Participants</h2>
         <p><a href="https://forms.gle/HTie5N16KhSUkvn59" target="_blank" rel="noopener">Add yourself to the participant list</a></p>
+        <p id="participant-sync-status" class="participant-sync-status" role="status" aria-live="polite">Loading registered names…</p>
         <ul>
           <li>Doruk Aydemir</li>
           <li>Aysıla Cengiz</li>
@@ -888,6 +894,8 @@
     </p>
   </section>
   <script defer src="knot-demo.js"></script>
+  <script defer src="participants.js"></script>
+  <script defer id="participants-feed" src="https://script.google.com/macros/s/AKfycbzxXPUvTVuwGozqv46h15eBRMWBHmzMMfiuhPrp5uXi_uy0_DbMJ-rNw3SPAeyWgFs7/exec?callback=participantCallback"></script>
   <footer class="inspiration-note">
     Inspired by the <a href="https://sites.google.com/view/istanbultopologydays" target="_blank" rel="noopener noreferrer">Istanbul Topology Days</a> website.
   </footer>
