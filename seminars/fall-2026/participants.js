@@ -7,6 +7,12 @@
   }
 
   const normalizeName = name => name.trim().replace(/\s+/g, " ").normalize("NFC").toLocaleLowerCase("tr");
+  const formatName = name => name
+    .trim()
+    .replace(/\s+/g, " ")
+    .split(" ")
+    .map(part => part[0].toLocaleUpperCase("tr") + part.slice(1).toLocaleLowerCase("tr"))
+    .join(" ");
 
   window.participantCallback = names => {
     if (!Array.isArray(names) || !names.every(name => typeof name === "string")) {
@@ -21,11 +27,14 @@
 
     for (const responseName of names) {
       const name = responseName.trim().replace(/\s+/g, " ");
-      const normalizedName = normalizeName(name);
-      if (!name || existingNames.has(normalizedName)) continue;
+      if (!name) continue;
+
+      const formattedName = formatName(name);
+      const normalizedName = normalizeName(formattedName);
+      if (existingNames.has(normalizedName)) continue;
 
       const item = document.createElement("li");
-      item.textContent = name;
+      item.textContent = formattedName;
       list.append(item);
       existingNames.add(normalizedName);
     }
