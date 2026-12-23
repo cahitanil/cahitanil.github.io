@@ -176,6 +176,20 @@
     }
     .schedule tbody :is(.talk-title, .advisor) { font-weight: 400; }
     .schedule .advisor { color: var(--muted); font-size: 0.9rem; }
+    .schedule .sick-sticker {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 2px 7px;
+      border: 2px solid #b42318;
+      border-radius: 999px;
+      background: #fff0c2;
+      color: #b42318;
+      font: 800 0.7rem/1.2 sans-serif;
+      text-transform: uppercase;
+      transform: rotate(-5deg);
+      box-shadow: 2px 2px 0 rgba(80, 20, 15, 0.2);
+      white-space: nowrap;
+    }
     .schedule .schedule-break > * {
       background: var(--tint);
       padding-block: 5px;
@@ -596,37 +610,37 @@
           </tr>
           <tr>
             <th scope="row">12:00–12:25</th>
-            <td class="speaker">İpek Olçar</td>
-            <td class="talk-title"><a href="#abstract-density-morse-functions">Density of Morse Functions</a></td>
-            <td class="advisor">Ferit Öztürk</td>
-          </tr>
-          <tr>
-            <th scope="row">12:25–12:50</th>
             <td class="speaker">Aysıla Cengiz</td>
             <td class="talk-title"><a href="#abstract-gordons-strong-primes">Gordon's Strong Primes</a></td>
             <td class="advisor">Kübra Benli</td>
           </tr>
           <tr>
-            <th scope="row">12:50–13:15</th>
+            <th scope="row">12:25–12:50</th>
             <td class="speaker">İhsan Eren Çiğdem</td>
             <td class="talk-title"><a href="#abstract-random-models-prime-gaps">Probabilistic Models for Large Prime Gaps</a></td>
             <td class="advisor">Kübra Benli</td>
           </tr>
           <tr class="schedule-break">
-            <th scope="row">13:15–14:00</th>
+            <th scope="row">12:50–14:00</th>
             <td colspan="3">Lunch and "group photo"</td>
           </tr>
           <tr>
+            <th scope="row"><s>14:00–14:25</s></th>
+            <td class="speaker"><s>Doruk Aydemir</s> <span class="sick-sticker">Hasta oldu 🤒</span></td>
+            <td class="talk-title"><s><a href="#abstract-homotopy-type-theory">Homotopy Type Theory</a></s></td>
+            <td class="advisor"><s>Kazım İlhan İkeda</s></td>
+          </tr>
+          <tr>
             <th scope="row">14:00–14:25</th>
-            <td class="speaker">Doruk Aydemir</td>
-            <td class="talk-title"><a href="#abstract-homotopy-type-theory">Homotopy Type Theory</a></td>
+            <td class="speaker">Halimenur İhtibar</td>
+            <td class="talk-title"><a href="#abstract-non-archimedean-banach-spaces">Structure and Reflexivity of Non-Archimedean Banach Spaces</a></td>
             <td class="advisor">Kazım İlhan İkeda</td>
           </tr>
           <tr>
             <th scope="row">14:25–14:50</th>
-            <td class="speaker">Halimenur İhtibar</td>
-            <td class="talk-title"><a href="#abstract-non-archimedean-banach-spaces">Structure and Reflexivity of Non-Archimedean Banach Spaces</a></td>
-            <td class="advisor">Kazım İlhan İkeda</td>
+            <td class="speaker">İpek Olçar</td>
+            <td class="talk-title"><a href="#abstract-density-morse-functions">Density of Morse Functions</a></td>
+            <td class="advisor">Ferit Öztürk</td>
           </tr>
           <tr class="schedule-break">
             <th scope="row">14:50–15:00</th>
