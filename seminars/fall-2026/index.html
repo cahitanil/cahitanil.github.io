@@ -58,36 +58,41 @@
       gap: 16px;
       padding-block: 22px;
     }
-    .imbm-feature {
+    .fall-group-feature {
       justify-self: center;
       width: min(340px, 100%);
       margin: 0;
     }
-    .imbm-feature > a, .imbm-feature img { display: block; }
-    .imbm-feature img { width: 100%; height: auto; }
-    .imbm-feature figcaption {
+    .fall-group-feature img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+      object-fit: cover;
+    }
+    .fall-group-feature figcaption {
       margin-top: 8px;
       color: var(--muted);
       font-size: 0.8rem;
       line-height: 1.55;
       text-wrap: balance;
     }
-    .imbm-feature figcaption a { white-space: nowrap; }
+    .fall-group-feature figcaption a { white-space: nowrap; }
     @media (min-width: 601px) {
-      .hero-with-imbm .imbm-feature {
+      .hero-with-feature .fall-group-feature {
         grid-column: 2;
         grid-row: 1 / span 2;
         width: min(340px, 40vw);
       }
     }
     @media (min-width: 1120px) {
-      body:not(:has(#retro:checked)) .hero-with-imbm {
+      body:not(:has(#retro:checked)) .hero-with-feature {
         grid-template-columns: 1fr auto var(--photo-width, 23%);
         column-gap: var(--photo-gap, 16px);
       }
-      body:not(:has(#retro:checked)) .imbm-feature { grid-area: auto; width: 100%; }
+      body:not(:has(#retro:checked)) .fall-group-feature { grid-area: auto; width: 100%; }
     }
-    body:has(#retro:checked) .imbm-feature figcaption {
+    body:has(#retro:checked) .fall-group-feature figcaption {
       color: var(--ink);
       background: var(--paper);
       padding: 4px;
@@ -501,7 +506,7 @@
     </div>
   </aside>
   <main class="wrap">
-    <header class="hero hero-with-imbm">
+    <header class="hero hero-with-feature">
       <div>
         <p class="eyebrow">Boğaziçi University · Department of Mathematics</p>
         <h1><span class="seminar-number">490</span> Seminerleri<sup class="title-mark">*</sup></h1>
@@ -518,13 +523,12 @@
           <span>TB130 · Boğaziçi University, Istanbul, Türkiye</span>
         </p>
       </div>
-      <figure class="imbm-feature" lang="tr">
-        <a href="https://www.matematikdunyasi.org/2022/03/imbm/" aria-label="IMBM hakkında — Matematik Dünyası">
-          <img id="imbmbogaz-photo" src="../spring-2026/imbmbogaz-340.avif"
-               srcset="../spring-2026/imbmbogaz-340.avif 340w, ../spring-2026/imbmbogaz-680.avif 680w"
-               sizes="auto, 340px" loading="lazy" width="1024" height="575" alt="IMBM balkonundan Boğaz manzarası." decoding="async">
-        </a>
-        <figcaption><em>IMBM balkonundan boğaz. credit: <a href="http://www.fen.bilkent.edu.tr/~yalcine/">Ergün Yalçın</a> (<a href="https://www.matematikdunyasi.org/2022/03/imbm/">IMBM hakkında</a>)</em></figcaption>
+      <figure class="fall-group-feature">
+        <img src="../../images/math490-group-photo-square-240.jpg"
+             srcset="../../images/math490-group-photo-square-240.jpg 240w, ../../images/math490-group-photo-square-480.jpg 480w, ../../images/math490-group-photo-square.jpg 720w"
+             sizes="(max-width: 600px) calc(100vw - 48px), 340px"
+             width="720" height="720" alt="A large group gathered outdoors in front of stone steps." decoding="async">
+        <figcaption>Fall 2026 MATH 490 group photo</figcaption>
       </figure>
     </header>
 
