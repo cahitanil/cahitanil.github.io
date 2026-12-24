@@ -264,6 +264,12 @@
       margin-bottom: 4px;
       object-fit: cover;
     }
+    .photo-grid.presentation-photo-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .presentation-photo-grid .photo-card > a { display: block; }
+    .presentation-photo-grid .photo-card img { aspect-ratio: 1; }
     #scientific-committee {
       display: flex;
       flex-wrap: wrap;
@@ -302,6 +308,7 @@
         #photos { grid-area: 2 / 2; }
         .photo-grid { grid-template-columns: 1fr; }
         .photo-card img { aspect-ratio: auto; }
+        .photo-grid.presentation-photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       }
     }
     #participants ul {
@@ -369,6 +376,10 @@
       .committee-grid, .info-grid { grid-template-columns: 1fr; gap: 0; }
       .photo-grid { gap: 10px; }
       .photo-card figcaption { font-size: 0.8rem; }
+      .photo-grid.presentation-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 420px) {
+      .photo-grid.presentation-photo-grid { grid-template-columns: 1fr; }
     }
   </style>
   <link rel="stylesheet" href="retro.css?v=20261220-retro-radio">
@@ -521,6 +532,7 @@
         <p class="event-details">
           <span>9:50–15:50</span>
           <span>TB130 · Boğaziçi University, Istanbul, Türkiye</span>
+          <span><a href="#presentation-photos">Photos live</a></span>
         </p>
       </div>
       <figure class="fall-group-feature">
@@ -792,8 +804,8 @@
       </div>
     </section>
 
-    <section class="content-section" id="photos" aria-labelledby="photos-heading">
-      <h2 id="photos-heading">Photos</h2>
+    <section class="content-section" id="photos" aria-labelledby="tb-heading">
+      <h2 id="tb-heading">TB</h2>
       <div class="photo-grid">
         <figure class="photo-card">
           <img src="robert-college.jpg?v=142acfe5" width="865" height="551" loading="lazy"
@@ -851,6 +863,89 @@
           <h3>Getting here</h3>
           <p>You can view the photos.</p>
         </article>
+      </div>
+    </section>
+    <section class="content-section" id="presentation-photos" aria-labelledby="presentation-photos-heading">
+      <h2 id="presentation-photos-heading">Photos</h2>
+      <div class="photo-grid presentation-photo-grid">
+        <figure class="photo-card">
+          <a href="../../images/fall-2026-photo-02.jpg" aria-label="View full-size photo: Erdağ Eryılmaz presenting">
+            <img src="../../images/fall-2026-photo-02-480.jpg" srcset="../../images/fall-2026-photo-02-480.jpg 480w, ../../images/fall-2026-photo-02.jpg 1600w" sizes="(max-width: 420px) calc(100vw - 32px), (max-width: 600px) calc(50vw - 24px), 350px" width="1600" height="1600" alt="Erdağ Eryılmaz presenting at the Fall 2026 MATH 490 seminar." loading="lazy" decoding="async">
+          </a>
+          <figcaption>Erdağ Eryılmaz</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <a href="../../images/fall-2026-photo-06.jpg" aria-label="View full-size photo: Erdağ Eryılmaz presenting on Poisson subset numbers">
+            <img src="../../images/fall-2026-photo-06-480.jpg" srcset="../../images/fall-2026-photo-06-480.jpg 480w, ../../images/fall-2026-photo-06.jpg 1600w" sizes="(max-width: 420px) calc(100vw - 32px), (max-width: 600px) calc(50vw - 24px), 350px" width="1600" height="1600" alt="Erdağ Eryılmaz presenting Total Variation Distance for Poisson Subset Numbers." loading="lazy" decoding="async">
+          </a>
+          <figcaption>Erdağ Eryılmaz</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <a href="../../images/fall-2026-photo-10.jpg" aria-label="View full-size photo: Göktuğ Parmaksız presenting on random perfect graphs">
+            <img src="../../images/fall-2026-photo-10-480.jpg" srcset="../../images/fall-2026-photo-10-480.jpg 480w, ../../images/fall-2026-photo-10.jpg 1600w" sizes="(max-width: 420px) calc(100vw - 32px), (max-width: 600px) calc(50vw - 24px), 350px" width="1600" height="1600" alt="Göktuğ Parmaksız presenting Random Perfect Graphs." loading="lazy" decoding="async">
+          </a>
+          <figcaption>Göktuğ Parmaksız</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <a href="../../images/fall-2026-photo-04.jpg" aria-label="View full-size photo: İrem Güler presenting on cover times">
+            <img src="../../images/fall-2026-photo-04-480.jpg" srcset="../../images/fall-2026-photo-04-480.jpg 480w, ../../images/fall-2026-photo-04.jpg 1600w" sizes="(max-width: 420px) calc(100vw - 32px), (max-width: 600px) calc(50vw - 24px), 350px" width="1600" height="1600" alt="İrem Güler presenting Cover Times of Random Walks." loading="lazy" decoding="async">
+          </a>
+          <figcaption>İrem Güler</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <a href="../../images/fall-2026-photo-09.jpg" aria-label="View full-size photo: İrem Güler presenting on cover times">
+            <img src="../../images/fall-2026-photo-09-480.jpg" srcset="../../images/fall-2026-photo-09-480.jpg 480w, ../../images/fall-2026-photo-09.jpg 1600w" sizes="(max-width: 420px) calc(100vw - 32px), (max-width: 600px) calc(50vw - 24px), 350px" width="1600" height="1600" alt="İrem Güler presenting Cover Times of Random Walks." loading="lazy" decoding="async">
+          </a>
+          <figcaption>İrem Güler</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <a href="../../images/fall-2026-photo-08.jpg" aria-label="View full-size photo: Aysıla Cengiz presenting">
+            <img src="../../images/fall-2026-photo-08-480.jpg" srcset="../../images/fall-2026-photo-08-480.jpg 480w, ../../images/fall-2026-photo-08.jpg 1600w" sizes="(max-width: 420px) calc(100vw - 32px), (max-width: 600px) calc(50vw - 24px), 350px" width="1600" height="1600" alt="Aysıla Cengiz presenting at the Fall 2026 MATH 490 seminar." loading="lazy" decoding="async">
+          </a>
+          <figcaption>Aysıla Cengiz</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <a href="../../images/fall-2026-photo-12.jpg" aria-label="View full-size photo: Aysıla Cengiz presenting">
+            <img src="../../images/fall-2026-photo-12-480.jpg" srcset="../../images/fall-2026-photo-12-480.jpg 480w, ../../images/fall-2026-photo-12.jpg 1600w" sizes="(max-width: 420px) calc(100vw - 32px), (max-width: 600px) calc(50vw - 24px), 350px" width="1600" height="1600" alt="Aysıla Cengiz presenting at the Fall 2026 MATH 490 seminar." loading="lazy" decoding="async">
+          </a>
+          <figcaption>Aysıla Cengiz</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <a href="../../images/fall-2026-photo-01.jpg" aria-label="View full-size photo: İhsan Eren Çiğdem presenting on large prime gaps">
+            <img src="../../images/fall-2026-photo-01-480.jpg" srcset="../../images/fall-2026-photo-01-480.jpg 480w, ../../images/fall-2026-photo-01.jpg 1600w" sizes="(max-width: 420px) calc(100vw - 32px), (max-width: 600px) calc(50vw - 24px), 350px" width="1600" height="1600" alt="İhsan Eren Çiğdem presenting Probabilistic Models for Large Prime Gaps." loading="lazy" decoding="async">
+          </a>
+          <figcaption>İhsan Eren Çiğdem</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <a href="../../images/fall-2026-photo-11.jpg" aria-label="View full-size photo: Halimenur İhtibar presenting">
+            <img src="../../images/fall-2026-photo-11-480.jpg" srcset="../../images/fall-2026-photo-11-480.jpg 480w, ../../images/fall-2026-photo-11.jpg 1600w" sizes="(max-width: 420px) calc(100vw - 32px), (max-width: 600px) calc(50vw - 24px), 350px" width="1600" height="1600" alt="Halimenur İhtibar presenting at the Fall 2026 MATH 490 seminar." loading="lazy" decoding="async">
+          </a>
+          <figcaption>Halimenur İhtibar</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <a href="../../images/fall-2026-photo-03.jpg" aria-label="View full-size photo: İpek Olçar presenting">
+            <img src="../../images/fall-2026-photo-03-480.jpg" srcset="../../images/fall-2026-photo-03-480.jpg 480w, ../../images/fall-2026-photo-03.jpg 1600w" sizes="(max-width: 420px) calc(100vw - 32px), (max-width: 600px) calc(50vw - 24px), 350px" width="1600" height="1600" alt="İpek Olçar presenting on Morse functions." loading="lazy" decoding="async">
+          </a>
+          <figcaption>İpek Olçar</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <a href="../../images/fall-2026-photo-07.jpg" aria-label="View full-size photo: Yiğithan Sağlam presenting on perfect matchings">
+            <img src="../../images/fall-2026-photo-07-480.jpg" srcset="../../images/fall-2026-photo-07-480.jpg 480w, ../../images/fall-2026-photo-07.jpg 1600w" sizes="(max-width: 420px) calc(100vw - 32px), (max-width: 600px) calc(50vw - 24px), 350px" width="1600" height="1600" alt="Yiğithan Sağlam presenting on perfect matchings in random graph processes." loading="lazy" decoding="async">
+          </a>
+          <figcaption>Yiğithan Sağlam</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <a href="../../images/fall-2026-photo-05.jpg" aria-label="View full-size photo: Aynur Yaren Koçak presenting on linear shadows">
+            <img src="../../images/fall-2026-photo-05-480.jpg" srcset="../../images/fall-2026-photo-05-480.jpg 480w, ../../images/fall-2026-photo-05.jpg 1600w" sizes="(max-width: 420px) calc(100vw - 32px), (max-width: 600px) calc(50vw - 24px), 350px" width="1600" height="1600" alt="Aynur Yaren Koçak presenting Linear Shadows of Finite p-Groups." loading="lazy" decoding="async">
+          </a>
+          <figcaption>Aynur Yaren Koçak</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <a href="../../images/fall-2026-photo-13.jpg" aria-label="View full-size photo of MATH 490 colleagues">
+            <img src="../../images/fall-2026-photo-13-480.jpg" srcset="../../images/fall-2026-photo-13-480.jpg 480w, ../../images/fall-2026-photo-13.jpg 1600w" sizes="(max-width: 420px) calc(100vw - 32px), (max-width: 600px) calc(50vw - 24px), 350px" width="1600" height="1600" alt="Colleagues attending the Fall 2026 MATH 490 seminar." loading="lazy" decoding="async">
+          </a>
+          <figcaption>Colleagues</figcaption>
+        </figure>
       </div>
     </section>
     <footer class="signature" lang="tr">imza:<span>cahit</span> <span>erdem</span> <span>anıl</span></footer>
