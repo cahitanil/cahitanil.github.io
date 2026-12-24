@@ -130,13 +130,23 @@
       font-weight: 700;
     }
     body:not(:has(#retro:checked)) .event-summary {
-      border-left: 4px solid var(--gold);
-      padding: 12px 22px;
-      background: var(--tint);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 18px;
+      width: fit-content;
+      max-width: 100%;
+      border: 1px solid rgb(188 131 19 / 38%);
+      border-left: 5px solid var(--gold);
+      border-radius: 14px;
+      padding: 14px 16px;
+      background: linear-gradient(135deg, #fffaf0, var(--tint));
+      box-shadow: 0 8px 22px rgb(16 35 62 / 10%);
     }
     .date-announcement {
       display: grid;
-      gap: 2px;
+      gap: 7px;
       margin: 0;
       line-height: 1.25;
     }
@@ -147,12 +157,42 @@
       text-transform: uppercase;
     }
     .date-announcement time {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       font-family: var(--serif);
-      font-size: clamp(1.25rem, 2vw, 1.55rem);
       font-weight: 700;
     }
-    .event-details { margin: 5px 0 0; padding: 0; border: 0; }
-    .event-details span:first-child { color: var(--ink); font-weight: 600; }
+    .date-number {
+      display: grid;
+      width: 54px;
+      height: 54px;
+      place-items: center;
+      border-radius: 9px;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: sans-serif;
+      font-size: 1.9rem;
+      line-height: 1;
+    }
+    .date-copy { display: grid; gap: 2px; }
+    .date-weekday { color: var(--muted); font-size: 0.9rem; }
+    .date-month-year { color: var(--ink); font-size: 1.1rem; }
+    .photos-live-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      border-radius: 999px;
+      padding: 0 16px;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .photos-live-link:hover { background: var(--link); }
     main { padding-bottom: 36px; }
     .content-section { margin-top: 24px; scroll-margin-top: 10px; }
     .content-section h2 {
@@ -527,13 +567,15 @@
       <div class="event-summary">
         <p class="date-announcement">
           <strong>New date</strong>
-          <time datetime="2026-12-24">Thursday, 24 December 2026</time>
+          <time datetime="2026-12-24">
+            <span class="date-number">24</span>
+            <span class="date-copy">
+              <span class="date-weekday">Thursday</span>
+              <span class="date-month-year">December 2026</span>
+            </span>
+          </time>
         </p>
-        <p class="event-details">
-          <span>9:50–15:50</span>
-          <span>TB130 · Boğaziçi University, Istanbul, Türkiye</span>
-          <span><a href="#presentation-photos">Photos live</a></span>
-        </p>
+        <a class="photos-live-link" href="#presentation-photos">Photos live <span aria-hidden="true">↓</span></a>
       </div>
       <figure class="fall-group-feature">
         <img src="../../images/math490-group-photo-square-240.jpg"
