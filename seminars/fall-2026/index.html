@@ -310,6 +310,89 @@
     }
     .presentation-photo-grid .photo-card > a { display: block; }
     .presentation-photo-grid .photo-card img { aspect-ratio: 1; }
+    .photo-viewer {
+      box-sizing: border-box;
+      width: min(1200px, 96vw);
+      height: min(900px, 92vh);
+      max-width: none;
+      max-height: none;
+      border: 1px solid rgb(255 255 255 / 25%);
+      border-radius: 16px;
+      padding: 58px 18px 16px;
+      background: #101722;
+      color: #fff;
+    }
+    .photo-viewer:not([open]) { display: none; }
+    .photo-viewer[open] {
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr) 48px;
+      grid-template-rows: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 8px;
+    }
+    .photo-viewer::backdrop {
+      background: rgb(5 12 24 / 86%);
+      backdrop-filter: blur(4px);
+    }
+    .photo-viewer figure {
+      grid-column: 2;
+      grid-row: 1;
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      margin: 0;
+    }
+    .photo-viewer img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      object-fit: contain;
+    }
+    .photo-viewer figcaption {
+      padding-top: 8px;
+      color: #fff;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+    .photo-viewer button {
+      display: grid;
+      place-items: center;
+      border: 1px solid rgb(255 255 255 / 34%);
+      border-radius: 999px;
+      background: rgb(255 255 255 / 12%);
+      color: #fff;
+      cursor: pointer;
+    }
+    .photo-viewer button:hover { background: rgb(255 255 255 / 24%); }
+    .photo-viewer button:focus-visible { outline: 3px solid #ffd166; outline-offset: 3px; }
+    .photo-viewer-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 44px;
+      height: 44px;
+      font-size: 1.7rem;
+      line-height: 1;
+    }
+    .photo-viewer-arrow {
+      grid-row: 1;
+      width: 44px;
+      height: 44px;
+      font-size: 1.75rem;
+    }
+    .photo-viewer-previous { grid-column: 1; }
+    .photo-viewer-next { grid-column: 3; }
+    .photo-viewer-count {
+      grid-column: 2;
+      grid-row: 2;
+      margin: 0;
+      color: rgb(255 255 255 / 72%);
+      font-size: 0.8rem;
+      text-align: center;
+    }
     #scientific-committee {
       display: flex;
       flex-wrap: wrap;
@@ -377,6 +460,9 @@
       .wrap { width: calc(100% - 32px); }
       .hero { grid-template-columns: 1fr; padding-block: 16px; gap: 12px; }
       body:not(:has(#retro:checked)) .event-summary { padding: 10px 14px; }
+      .photo-viewer { width: 96vw; height: 90vh; padding: 56px 10px 14px; }
+      .photo-viewer[open] { grid-template-columns: 42px minmax(0, 1fr) 42px; gap: 4px; }
+      .photo-viewer-arrow { width: 38px; height: 38px; }
       .schedule thead {
         position: absolute;
         width: 1px;
@@ -990,6 +1076,16 @@
         </figure>
       </div>
     </section>
+    <dialog class="photo-viewer" aria-label="Presentation photo viewer">
+      <button class="photo-viewer-close" type="button" aria-label="Close photo viewer">×</button>
+      <button class="photo-viewer-arrow photo-viewer-previous" type="button" aria-label="Previous photo">←</button>
+      <figure>
+        <img alt="">
+        <figcaption></figcaption>
+      </figure>
+      <button class="photo-viewer-arrow photo-viewer-next" type="button" aria-label="Next photo">→</button>
+      <p class="photo-viewer-count" aria-live="polite"></p>
+    </dialog>
     <footer class="signature" lang="tr">imza:<span>cahit</span> <span>erdem</span> <span>anıl</span></footer>
   </main>
   <section class="knot-demo" aria-labelledby="knot-title">
@@ -1057,6 +1153,7 @@
       <a href="https://www.mysimulator.uk/math/knot-theory-invariants/" target="_blank" rel="noopener noreferrer">Torus Knots: Writhe &amp; Crossing-Sign Explorer</a>.
     </p>
   </section>
+  <script defer src="photo-viewer.js"></script>
   <script defer src="knot-demo.js"></script>
   <script defer src="participants.js"></script>
   <script defer id="participants-feed" src="https://script.google.com/macros/s/AKfycbzxXPUvTVuwGozqv46h15eBRMWBHmzMMfiuhPrp5uXi_uy0_DbMJ-rNw3SPAeyWgFs7/exec?callback=participantCallback"></script>
