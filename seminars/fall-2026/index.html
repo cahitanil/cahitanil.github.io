@@ -312,15 +312,18 @@
     .presentation-photo-grid .photo-card img { aspect-ratio: 1; }
     .photo-viewer {
       box-sizing: border-box;
-      width: min(1200px, 96vw);
-      height: min(900px, 92vh);
+      width: min(1120px, calc(100vw - 64px));
+      height: min(840px, calc(100vh - 64px));
+      height: min(840px, calc(100dvh - 64px));
       max-width: none;
       max-height: none;
-      border: 1px solid rgb(255 255 255 / 25%);
-      border-radius: 16px;
-      padding: 58px 18px 16px;
-      background: #101722;
+      border: 1px solid rgb(255 255 255 / 24%);
+      border-radius: 22px;
+      padding: 64px 22px 18px;
+      background: rgb(16 23 34 / 56%);
       color: #fff;
+      box-shadow: 0 24px 80px rgb(0 0 0 / 36%);
+      backdrop-filter: blur(14px) saturate(135%);
     }
     .photo-viewer:not([open]) { display: none; }
     .photo-viewer[open] {
@@ -331,8 +334,8 @@
       gap: 8px;
     }
     .photo-viewer::backdrop {
-      background: rgb(5 12 24 / 86%);
-      backdrop-filter: blur(4px);
+      background: rgb(5 12 24 / 36%);
+      backdrop-filter: blur(2px);
     }
     .photo-viewer figure {
       grid-column: 2;
@@ -356,32 +359,49 @@
       color: #fff;
       font-size: 0.95rem;
       text-align: center;
+      text-shadow: 0 1px 12px rgb(0 0 0 / 45%);
     }
     .photo-viewer button {
       display: grid;
       place-items: center;
-      border: 1px solid rgb(255 255 255 / 34%);
+      border: 1px solid rgb(255 255 255 / 30%);
       border-radius: 999px;
-      background: rgb(255 255 255 / 12%);
+      background: rgb(255 255 255 / 11%);
       color: #fff;
       cursor: pointer;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 24px rgb(0 0 0 / 24%), inset 0 1px 0 rgb(255 255 255 / 10%);
+      transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
     }
-    .photo-viewer button:hover { background: rgb(255 255 255 / 24%); }
+    .photo-viewer button:hover {
+      border-color: rgb(186 230 253 / 72%);
+      background: rgb(56 189 248 / 22%);
+      box-shadow: 0 10px 28px rgb(0 0 0 / 32%), 0 0 20px rgb(56 189 248 / 18%);
+      color: #e0f2fe;
+      transform: translateY(-1px);
+    }
+    .photo-viewer button:active { transform: scale(0.94); }
     .photo-viewer button:focus-visible { outline: 3px solid #ffd166; outline-offset: 3px; }
+    .photo-viewer button svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
     .photo-viewer-close {
       position: absolute;
-      top: 12px;
-      right: 12px;
+      top: 14px;
+      right: 14px;
       width: 44px;
       height: 44px;
-      font-size: 1.7rem;
-      line-height: 1;
     }
     .photo-viewer-arrow {
       grid-row: 1;
       width: 44px;
       height: 44px;
-      font-size: 1.75rem;
     }
     .photo-viewer-previous { grid-column: 1; }
     .photo-viewer-next { grid-column: 3; }
@@ -392,6 +412,11 @@
       color: rgb(255 255 255 / 72%);
       font-size: 0.8rem;
       text-align: center;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .photo-viewer button { transition: none; }
     }
     #scientific-committee {
       display: flex;
@@ -460,9 +485,13 @@
       .wrap { width: calc(100% - 32px); }
       .hero { grid-template-columns: 1fr; padding-block: 16px; gap: 12px; }
       body:not(:has(#retro:checked)) .event-summary { padding: 10px 14px; }
-      .photo-viewer { width: 96vw; height: 90vh; padding: 56px 10px 14px; }
-      .photo-viewer[open] { grid-template-columns: 42px minmax(0, 1fr) 42px; gap: 4px; }
-      .photo-viewer-arrow { width: 38px; height: 38px; }
+      .photo-viewer {
+        width: calc(100vw - 48px);
+        height: calc(100vh - 56px);
+        height: calc(100dvh - 56px);
+        padding: 56px 10px 14px;
+      }
+      .photo-viewer[open] { grid-template-columns: 48px minmax(0, 1fr) 48px; gap: 4px; }
       .schedule thead {
         position: absolute;
         width: 1px;
@@ -1069,6 +1098,12 @@
           <figcaption>Aynur Yaren Koçak</figcaption>
         </figure>
         <figure class="photo-card">
+          <a href="../../images/fall-2026-photo-14.jpg" aria-label="View full-size photo: Aynur Yaren Koçak presenting on linear shadows">
+            <img src="../../images/fall-2026-photo-14-480.jpg" srcset="../../images/fall-2026-photo-14-480.jpg 480w, ../../images/fall-2026-photo-14.jpg 1600w" sizes="(max-width: 420px) calc(100vw - 32px), (max-width: 600px) calc(50vw - 24px), 350px" width="1600" height="1600" alt="Aynur Yaren Koçak pointing to a slide while presenting Linear Shadows of Finite p-Groups." loading="lazy" decoding="async">
+          </a>
+          <figcaption>Aynur Yaren Koçak</figcaption>
+        </figure>
+        <figure class="photo-card">
           <a href="../../images/fall-2026-photo-13.jpg" aria-label="View full-size photo of MATH 490 colleagues">
             <img src="../../images/fall-2026-photo-13-480.jpg" srcset="../../images/fall-2026-photo-13-480.jpg 480w, ../../images/fall-2026-photo-13.jpg 1600w" sizes="(max-width: 420px) calc(100vw - 32px), (max-width: 600px) calc(50vw - 24px), 350px" width="1600" height="1600" alt="Colleagues attending the Fall 2026 MATH 490 seminar." loading="lazy" decoding="async">
           </a>
@@ -1083,13 +1118,19 @@
       </div>
     </section>
     <dialog class="photo-viewer" aria-label="Presentation photo viewer">
-      <button class="photo-viewer-close" type="button" aria-label="Close photo viewer">×</button>
-      <button class="photo-viewer-arrow photo-viewer-previous" type="button" aria-label="Previous photo">←</button>
+      <button class="photo-viewer-close" type="button" aria-label="Close photo viewer">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+      </button>
+      <button class="photo-viewer-arrow photo-viewer-previous" type="button" aria-label="Previous photo">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7 7-7-7 7-7"></path></svg>
+      </button>
       <figure>
         <img alt="">
         <figcaption></figcaption>
       </figure>
-      <button class="photo-viewer-arrow photo-viewer-next" type="button" aria-label="Next photo">→</button>
+      <button class="photo-viewer-arrow photo-viewer-next" type="button" aria-label="Next photo">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"></path></svg>
+      </button>
       <p class="photo-viewer-count" aria-live="polite"></p>
     </dialog>
     <footer class="signature" lang="tr">imza:<span>cahit</span> <span>erdem</span> <span>anıl</span></footer>
